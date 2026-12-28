@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useState, useRef } from "react";
+import { useRef, useState } from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 const Carousel = ({
@@ -16,41 +16,33 @@ const Carousel = ({
 
   const handleScroll = () => {
     if (!carouselRef.current) return;
-    const scrollLeft = carouselRef.current.scrollLeft;
     const itemWidth = carouselRef.current.offsetWidth;
-    const newIndex = Math.round(scrollLeft / itemWidth); // Determine the closest index
+    if (itemWidth === 0) return;
+    const newIndex = Math.round(carouselRef.current.scrollLeft / itemWidth);
     setCurrentIndex(newIndex);
   };
 
-  const nextSlide = () => {
+  const scrollToSlide = (index: number) => {
     if (!carouselRef.current) return;
     const itemWidth = carouselRef.current.offsetWidth;
     carouselRef.current.scrollTo({
-      left: (currentIndex + 1) * itemWidth,
+      left: index * itemWidth,
       behavior: "smooth",
     });
-  };
-
-  const prevSlide = () => {
-    if (!carouselRef.current) return;
-    const itemWidth = carouselRef.current.offsetWidth;
-    carouselRef.current.scrollTo({
-      left: (currentIndex - 1) * itemWidth,
-      behavior: "smooth",
-    });
+    setCurrentIndex(index);
   };
 
   return (
     <div
       className={cn(
-        "bg-grey/50 dark:bg-secondarydarkbg/50 relative mx-auto w-full overflow-hidden",
+        "bg-grey/50 dark:bg-secondarydarkbg/50 relative mx-auto w-full overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800",
         className,
       )}
     >
       <div
         ref={carouselRef}
         onScroll={handleScroll}
-        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth transition-transform duration-500 ease-in-out [&::-webkit-scrollbar]:h-0"
+        className="flex snap-x snap-mandatory overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:h-0"
       >
         {images.map((image, index) => (
           <img
@@ -64,41 +56,41 @@ const Carousel = ({
 
       {/* Left arrow */}
       <button
-        onClick={prevSlide}
-        disabled={currentIndex == 0}
-        className="absolute top-1/2 left-0 hidden h-full -translate-y-1/2 cursor-pointer bg-black/25 p-2 text-white transition-all duration-300 hover:bg-black/50 md:block"
+        type="button"
+        onClick={() => scrollToSlide(Math.max(0, currentIndex - 1))}
+        disabled={currentIndex === 0}
+        aria-label="Previous slide"
+        className="absolute top-1/2 left-3 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xs transition-all hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-30 md:flex"
       >
-        <IoIosArrowBack className="text-xl" />
+        <IoIosArrowBack className="text-base" />
       </button>
 
       {/* Right arrow */}
       <button
-        onClick={nextSlide}
-        disabled={currentIndex == images?.length - 1}
-        className="absolute top-1/2 right-0 hidden h-full -translate-y-1/2 cursor-pointer bg-black/25 p-2 text-white transition-all duration-300 hover:bg-black/50 md:block"
+        type="button"
+        onClick={() =>
+          scrollToSlide(Math.min(images.length - 1, currentIndex + 1))
+        }
+        disabled={currentIndex >= images.length - 1}
+        aria-label="Next slide"
+        className="absolute top-1/2 right-3 hidden h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/40 text-white backdrop-blur-xs transition-all hover:bg-black/60 disabled:cursor-not-allowed disabled:opacity-30 md:flex"
       >
-        <IoIosArrowForward className="text-xl" />
+        <IoIosArrowForward className="text-base" />
       </button>
 
       {/* Indicators */}
-      <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 transform space-x-2">
+      <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5">
         {images.map((_, index) => (
           <button
             key={index}
-            onClick={() => {
-              if (carouselRef.current) {
-                const itemWidth = carouselRef.current.offsetWidth;
-                carouselRef.current.scrollTo({
-                  left: index * itemWidth,
-                  behavior: "smooth",
-                });
-              }
-              setCurrentIndex(index);
-            }}
-            className={`h-2 w-2 cursor-pointer rounded-full ${
-              index === currentIndex ? "bg-white" : "bg-gray-400"
-            }`}
-          ></button>
+            type="button"
+            aria-label={`Go to slide ${index + 1}`}
+            onClick={() => scrollToSlide(index)}
+            className={cn(
+              "h-2 cursor-pointer rounded-full transition-all",
+              index === currentIndex ? "w-5 bg-white" : "w-2 bg-white/50",
+            )}
+          />
         ))}
       </div>
     </div>

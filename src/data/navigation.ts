@@ -44,7 +44,7 @@ export const componentsNav: NavItem[] = [
   { label: "Carousel", to: "/components/carousel", slug: "carousel", category: "Components" },
   { label: "Checkbox", to: "/components/checkbox", slug: "checkbox", category: "Components" },
   { label: "Combobox", to: "/components/combobox", slug: "combobox", category: "Components" },
-  { label: "Date Picker", to: "/components/date-picker", slug: "date-picker", category: "Components", badge: "New" },
+  { label: "Date Picker", to: "/components/date-picker", slug: "date-picker", category: "Components" },
   { label: "Drawer", to: "/components/drawer", slug: "drawer", category: "Components" },
   { label: "Footer", to: "/components/footer", slug: "footer", category: "Components" },
   { label: "Text Input", to: "/components/input", slug: "input", category: "Components" },

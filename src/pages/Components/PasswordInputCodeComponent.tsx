@@ -4,61 +4,43 @@ import { CodeBlock, PasswordInput } from "@/components";
 const PasswordInputCode = `"use client";
 
 import { cn } from "@/lib/utils";
-import { ChangeEventHandler, useState } from "react";
+import { type InputHTMLAttributes, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 
-// Styled Password input field.
+type PasswordInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, "type">;
+
 const PasswordInput = ({
-  value,
-  placeholder,
-  onChange,
-  disabled,
   className,
-}: {
-  value: string;
-  placeholder: string;
-  onChange: ChangeEventHandler<HTMLInputElement>;
-  disabled?: boolean;
-  className?: string;
-}) => {
-  // State to convert field to text or password field
+  disabled,
+  ...props
+}: PasswordInputProps) => {
   const [display, setDisplay] = useState(false);
+
   return (
-    // Relative div
     <div className="relative w-full">
-      {/* Input field - can be text or password field depending on state */}
       <input
+        {...props}
         disabled={disabled}
         type={display ? "text" : "password"}
         className={cn(
-          \`dark:placeholder:text-grey/50 placeholder:text-darkbg/50 text-md border-darkbg/50 mt-3 min-h-8 w-full rounded-lg border-2 bg-transparent px-4 py-2 pr-10 placeholder:text-sm focus:outline-hidden dark:border-white/50 \${className}\`,
+          "focus-visible:border-cta focus-visible:ring-cta/25 h-10 w-full rounded-lg border border-zinc-200 bg-white px-3.5 pr-10 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500",
+          className,
         )}
-        value={value}
-        placeholder={placeholder}
-        onChange={onChange}
       />
-      {/* Absolutely positioned icon - acts as buttons to change field type */}
-      {display ? (
-        <FaEye
-          className="absolute top-6.5 right-4 cursor-pointer"
-          onClick={() => {
-            if (!disabled) setDisplay((prev) => !prev);
-          }}
-        />
-      ) : (
-        <FaEyeSlash
-          className="absolute top-6.5 right-4 cursor-pointer"
-          onClick={() => {
-            if (!disabled) setDisplay((prev) => !prev);
-          }}
-        />
-      )}
+      <button
+        type="button"
+        disabled={disabled}
+        aria-label={display ? "Hide password" : "Show password"}
+        onClick={() => setDisplay((prev) => !prev)}
+        className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-zinc-400 transition-colors hover:text-zinc-700 disabled:cursor-not-allowed dark:hover:text-zinc-200"
+      >
+        {display ? <FaEye /> : <FaEyeSlash />}
+      </button>
     </div>
   );
 };
 
-export default PasswordInput;
-`;
+export default PasswordInput;`;
 
 const usingCode = `import  PasswordInput  from "./PasswordInput";
 import { useState } from "react"

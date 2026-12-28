@@ -2,33 +2,24 @@ import { useEffect, useState } from "react";
 import { CodeBlock, TextArea } from "@/components";
 
 const InputCode = `import { cn } from "@/lib/utils";
-import { ChangeEventHandler } from "react";
+import type { TextareaHTMLAttributes } from "react";
 
 const TextArea = ({
-  value,
-  onChange,
-  placeholder = "Enter your text",
   className,
-}: {
-  value: string;
-  onChange: ChangeEventHandler<HTMLTextAreaElement>;
-  placeholder?: string;
-  className?: string;
-}) => {
+  ...props
+}: TextareaHTMLAttributes<HTMLTextAreaElement>) => {
   return (
     <textarea
-      value={value}
-      placeholder={placeholder}
+      {...props}
       className={cn(
-        \`h-36 w-full rounded-lg border-2 bg-transparent p-4 focus:outline-hidden \${className}\`,
+        "focus-visible:border-cta focus-visible:ring-cta/25 min-h-32 w-full rounded-lg border border-zinc-200 bg-white p-3.5 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500",
+        className,
       )}
-      onChange={onChange}
-    ></textarea>
+    />
   );
 };
 
-export default TextArea;
-`;
+export default TextArea;`;
 
 const usingCode = `import  TextArea  from "./TextArea";
 import { useState } from "react"

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ClipboardEvent, KeyboardEvent } from "react";
+import { useRef, type ClipboardEvent, type KeyboardEvent } from "react";
 
 const OTPInput = ({
   length = 4,
@@ -9,65 +9,69 @@ const OTPInput = ({
   onChange,
   className,
 }: {
-  length: 4 | 6; // Supports either 4 or 6 characters
-  value: string; // The full OTP value
-  onChange: (otp: string) => void; // Callback for changes
+  length: 4 | 6;
+  value: string;
+  onChange: (otp: string) => void;
   className?: string;
 }) => {
-  const handleChange = (inputValue: string, index: number) => {
-    const updatedOtp = value.split("");
-    updatedOtp[index] = inputValue;
-    const newOtp = updatedOtp.join("");
-    onChange(newOtp);
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-    // Focus on the next input field
-    if (inputValue && index < length - 1) {
-      const nextInput = document.getElementById(`otp-input-${index + 1}`);
-      nextInput?.focus();
+  const handleChange = (inputValue: string, index: number) => {
+    const char = inputValue.slice(-1);
+    const updatedOtp = Array.from({ length }, (_, i) => value[i] || "");
+    updatedOtp[index] = char;
+    onChange(updatedOtp.join(""));
+
+    if (char && index < length - 1) {
+      inputRefs.current[index + 1]?.focus();
     }
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>, index: number) => {
     if (e.key === "Backspace") {
-      const updatedOtp = value.split("");
+      const updatedOtp = Array.from({ length }, (_, i) => value[i] || "");
       if (value[index]) {
-        updatedOtp[index] = ""; // Clear the current value
+        updatedOtp[index] = "";
         onChange(updatedOtp.join(""));
       } else if (index > 0) {
-        const prevInput = document.getElementById(`otp-input-${index - 1}`);
-        prevInput?.focus();
+        inputRefs.current[index - 1]?.focus();
       }
+    } else if (e.key === "ArrowLeft" && index > 0) {
+      inputRefs.current[index - 1]?.focus();
+    } else if (e.key === "ArrowRight" && index < length - 1) {
+      inputRefs.current[index + 1]?.focus();
     }
   };
 
   const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
     e.preventDefault();
-    const pasteData = e.clipboardData
-      .getData("text")
-      .slice(0, length)
-      .split("");
-
-    const updatedOtp = Array(length)
-      .fill("")
-      .map((_, i) => pasteData[i] || "");
-
+    const pasteData = e.clipboardData.getData("text").slice(0, length).split("");
+    const updatedOtp = Array.from({ length }, (_, i) => pasteData[i] || "");
     onChange(updatedOtp.join(""));
+
+    const focusIndex = Math.min(pasteData.length, length - 1);
+    inputRefs.current[focusIndex]?.focus();
   };
 
   return (
-    <div className={`flex gap-2`}>
+    <div className="flex gap-2">
       {Array.from({ length }, (_, index) => (
         <input
           key={index}
-          id={`otp-input-${index}`}
+          ref={(el) => {
+            inputRefs.current[index] = el;
+          }}
           type="text"
+          inputMode="numeric"
+          autoComplete={index === 0 ? "one-time-code" : "off"}
+          aria-label={`Digit ${index + 1}`}
           maxLength={1}
           value={value[index] || ""}
           onChange={(e) => handleChange(e.target.value, index)}
           onKeyDown={(e) => handleKeyDown(e, index)}
           onPaste={handlePaste}
           className={cn(
-            "h-8 w-8 rounded-md border-2 border-black/50 text-center text-sm md:h-10 md:w-10 md:text-lg dark:border-white/50",
+            "focus-visible:border-cta focus-visible:ring-cta/25 h-10 w-10 rounded-lg border border-zinc-200 bg-white text-center font-mono text-base font-medium text-zinc-900 shadow-xs transition-colors focus:outline-hidden focus-visible:ring-2 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100",
             className,
           )}
         />

@@ -2,29 +2,29 @@ import { useEffect, useState } from "react";
 import { CodeBlock, SecondaryButton } from "@/components";
 
 const SecondaryButtonCode = `import { cn } from "@/lib/utils";
-import { MouseEventHandler, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+
+type SecondaryButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  text: string | ReactNode;
+  disabledText?: string;
+};
 
 const SecondaryButton = ({
   text,
-  onClick,
   className,
   disabled,
   disabledText = "",
-}: {
-  text: string | ReactNode;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  className?: string;
-  disabled?: boolean;
-  disabledText?: string;
-}) => {
+  type = "button",
+  ...props
+}: SecondaryButtonProps) => {
   return (
     <button
-      onClick={onClick}
+      {...props}
+      type={type}
       disabled={disabled}
       className={cn(
-        \`border-cta text-cta hover:bg-cta dark:hover:text-darkbg w-fit min-w-14 rounded-full border-2 px-5 py-2 transition-all hover:text-white disabled:border-gray-600 disabled:text-gray-600 disabled:hover:scale-100 disabled:hover:bg-transparent disabled:hover:text-gray-600 dark:border-white dark:text-white dark:hover:bg-white dark:disabled:border-gray-400 dark:disabled:text-gray-400 \${
-          !disabled && "cursor-pointer"
-        } \${className}\`,
+        "focus-visible:ring-cta/30 inline-flex h-10 w-fit min-w-14 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-900 shadow-xs transition-colors hover:bg-zinc-50 focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900",
+        className,
       )}
     >
       {disabled ? (disabledText.length > 0 ? disabledText : text) : text}
@@ -32,8 +32,7 @@ const SecondaryButton = ({
   );
 };
 
-export default SecondaryButton;
-`;
+export default SecondaryButton;`;
 
 const usingCode = `
 import  SecondaryButton  from "./SecondaryButton";
