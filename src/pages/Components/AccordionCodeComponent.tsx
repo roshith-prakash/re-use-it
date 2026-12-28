@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Accordion } from "@/components";
 
-const AccordionCode = `import { cn } from "@/lib/utils";
+const AccordionCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 

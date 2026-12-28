@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { AlertModal, CodeBlock, SecondaryButton } from "@/components";
 
-const ModalCode = `import { cn } from "@/lib/utils";
+const ModalCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import {
   useCallback,
   useEffect,
@@ -64,7 +66,7 @@ const AlertModal = ({
     >
       <div
         className={cn(
-          "dark:bg-secondarydarkbg scroller relative max-h-[90%] w-auto max-w-[95%] min-w-xs overflow-y-auto rounded-xl bg-white p-6 shadow-xl md:min-w-sm dark:border-3 dark:border-white/25",
+          "dark:bg-secondarydarkbg scroller relative max-h-[90%] w-auto max-w-[95%] min-w-xs overflow-y-auto rounded-xl border border-zinc-200 bg-white p-6 shadow-xl md:min-w-sm dark:border-zinc-800",
           isClosing ? "animate-fadeOut" : "animate-fadeIn",
           className,
         )}
@@ -75,8 +77,7 @@ const AlertModal = ({
   );
 };
 
-export default AlertModal;
-`;
+export default AlertModal;`;
 
 const usingCode = `import Modal from './Modal';
 import { useState } from "react"

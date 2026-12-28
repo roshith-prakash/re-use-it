@@ -1,28 +1,32 @@
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
-  AiOutlineInfoCircle,
   AiOutlineCheckCircle,
-  AiOutlineWarning,
   AiOutlineCloseCircle,
+  AiOutlineInfoCircle,
+  AiOutlineWarning,
 } from "react-icons/ai";
 
 const alertTypes = {
   info: {
     icon: <AiOutlineInfoCircle />,
-    color: "bg-blue-50 text-blue-800 dark:bg-blue-800/75 dark:text-blue-50",
+    color:
+      "border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/50 dark:text-blue-100",
   },
   success: {
     icon: <AiOutlineCheckCircle />,
-    color: "bg-green-50 text-green-800 dark:bg-green-800/75 dark:text-green-50",
+    color:
+      "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/50 dark:text-emerald-100",
   },
   warning: {
     icon: <AiOutlineWarning />,
-    color: "bg-amber-50 text-amber-800 dark:bg-amber-800/75 dark:text-amber-50",
+    color:
+      "border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-100",
   },
   error: {
     icon: <AiOutlineCloseCircle />,
-    color: "bg-red-50 text-red-800 dark:bg-red-800/75 dark:text-red-50",
+    color:
+      "border-red-200 bg-red-50 text-red-900 dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-100",
   },
 };
 
@@ -48,17 +52,17 @@ const Alert = ({
       role="alert"
       aria-live="assertive"
       className={cn(
-        "flex w-full items-center gap-4 rounded-lg p-4 shadow-lg",
+        "flex w-full items-start gap-3 rounded-lg border p-4",
         alert.color,
         className,
       )}
     >
-      <span className="text-2xl" aria-hidden="true">
+      <span className="mt-0.5 text-lg" aria-hidden="true">
         {alert.icon}
       </span>
-      <div className="space-y-1">
-        <p className="text-md font-medium">{title}</p>
-        <p className="text-sm">{message}</p>
+      <div className="space-y-0.5">
+        <p className="text-sm font-semibold">{title}</p>
+        <p className="text-sm opacity-90">{message}</p>
       </div>
     </div>
   );

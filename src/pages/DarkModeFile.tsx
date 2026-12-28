@@ -1,28 +1,40 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CodeBlock } from "@/components";
+import { FrameworkTabs } from "@/usedComponents";
 
-const DarkModeContextCode = `import { createContext, useContext, useEffect, useState } from "react";
+const DarkModeContextCode = `"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
 export type ContextValue = {
   isDarkMode: boolean;
   toggleDarkMode: () => void;
 };
 
-// Create the context
 const DarkModeContext = createContext<null | ContextValue>(null);
 
-// Provide the context
-export const DarkModeProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    // Load initial theme from localStorage or default to light mode
-    return localStorage.getItem("theme") === "dark";
-  });
+export const DarkModeProvider = ({ children }: { children: ReactNode }) => {
+  // Initialize to false for SSR safety (avoids localStorage ReferenceError & hydration mismatch)
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Sync saved preference once mounted on the client
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark") {
+      setIsDarkMode(true);
+    }
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
+    if (!hydrated) return;
     const root = document.documentElement;
     if (isDarkMode) {
       root.classList.add("dark");
@@ -31,7 +43,7 @@ export const DarkModeProvider = ({
       root.classList.remove("dark");
       localStorage.setItem("theme", "light");
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, hydrated]);
 
   const toggleDarkMode = () => {
     setIsDarkMode((prev) => !prev);
@@ -44,39 +56,53 @@ export const DarkModeProvider = ({
   );
 };
 
-// Custom hook to use the context
 // eslint-disable-next-line react-refresh/only-export-components
 export const useDarkMode = () => {
   return useContext(DarkModeContext);
 };`;
 
-const usingCode = `import { DarkModeProvider } from "./DarkModeContext";
+const usingViteCode = `import { DarkModeProvider } from "@/context/DarkModeContext";
 
-const App = () =>{
+const App = () => {
   return (
     <DarkModeProvider>
-        // Wrap all components with DarkModeProvider.
+      {/* Wrap your app with DarkModeProvider */}
     </DarkModeProvider>
-  )
-}
-`;
+  );
+};`;
 
-const usingDarkMode = `import { useDarkMode, type ContextValue } from "./DarkModeContext";
+const usingNextCode = `import { DarkModeProvider } from "@/context/DarkModeContext";
 
-const Home = () =>{
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <DarkModeProvider>{children}</DarkModeProvider>
+      </body>
+    </html>
+  );
+}`;
+
+const usingDarkMode = `"use client";
+
+import { useDarkMode, type ContextValue } from "@/context/DarkModeContext";
+
+const ThemeToggle = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode() as ContextValue;
   return (
-  <>
-    <p>
-        {isDarkMode ? "Dark Mode" : "Light Mode"}
-    </p>
-    <button onClick={toggleDarkMode}>Toggle Theme</button>
-  </>
-  )
-}
-`;
+    <button type="button" onClick={toggleDarkMode}>
+      {isDarkMode ? "Light Mode" : "Dark Mode"}
+    </button>
+  );
+};`;
 
 const DarkModeFile = () => {
+  const [framework, setFramework] = useState<"vite" | "next">("vite");
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -87,18 +113,36 @@ const DarkModeFile = () => {
 
   return (
     <div className="dark:bg-darkbg min-h-screen p-10 dark:text-white">
-      <h1 className="text-4xl font-medium">Dark Mode Context</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-4xl font-medium">Dark Mode Context</h1>
+        <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          SSR-safe
+        </span>
+      </div>
       <h2 className="py-5">
-        Context to manage the dark mode state of the application.
+        Context to manage dark mode safely across Vite and Next.js App Router
+        without hydration mismatches or <code>localStorage</code> errors on the
+        server.
       </h2>
 
-      <h3 className="py-10 pl-1 italic">DarkModeContext.tsx</h3>
+      <h3 className="py-4 pl-1 italic">src/context/DarkModeContext.tsx</h3>
       <CodeBlock code={DarkModeContextCode} language="tsx" />
 
-      <h3 className="py-10 pl-1 italic">App.tsx</h3>
-      <CodeBlock code={usingCode} language="tsx" />
+      <FrameworkTabs
+        value={framework}
+        onChange={setFramework}
+        className="mt-8 mb-6"
+      />
 
-      <h3 className="py-10 pl-1 italic">Home.tsx</h3>
+      <h3 className="py-2 pl-1 italic">
+        {framework === "vite" ? "src/App.tsx" : "src/app/layout.tsx"}
+      </h3>
+      <CodeBlock
+        code={framework === "vite" ? usingViteCode : usingNextCode}
+        language="tsx"
+      />
+
+      <h3 className="mt-8 py-2 pl-1 italic">ThemeToggle.tsx</h3>
       <CodeBlock code={usingDarkMode} language="tsx" />
     </div>
   );

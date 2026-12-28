@@ -1,8 +1,11 @@
-import { CodeBlock } from "@/components";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { CodeBlock } from "@/components";
+import { FrameworkTabs } from "@/usedComponents";
 
 const GettingStarted = () => {
+  const [framework, setFramework] = useState<"vite" | "next">("vite");
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
@@ -10,63 +13,56 @@ const GettingStarted = () => {
   useEffect(() => {
     document.title = "Getting Started | Re-Use-it!";
   }, []);
+
   return (
-    <div className="min-h-screen">
-      {/* Title */}
-      <h1 className="px-8 pt-10 text-4xl font-medium">
+    <div className="min-h-screen px-8 py-10">
+      <h1 className="text-4xl font-medium">
         Welcome to{" "}
         <span className="font-exo font-semibold text-nowrap italic">
           Re-use-it!
         </span>
       </h1>
 
-      <p className="px-8 pt-14 leading-8">
-        Welcome to{" "}
-        <span className="font-exo mr-1 text-justify text-lg font-medium italic">
-          Re-use-it!
-        </span>{" "}
-        Your one-stop destination for reusable and customizable React
-        components, along with handy code snippets to speed up your development
-        process. Built with TypeScript for reliability and TailwindCSS for
-        seamless styling, Re-use-it empowers you to craft dynamic, efficient,
-        and stunning web applications with ease. Get started now and make your
-        development process faster, simpler, and more fun!
+      <p className="mt-6 leading-7 text-zinc-600 dark:text-zinc-400">
+        Reusable, customizable React components and TypeScript snippets styled
+        with Tailwind CSS v4.3. Works with both <strong>Vite 8</strong> and{" "}
+        <strong>Next.js (App Router)</strong>.
       </p>
 
-      <h2 className="mt-20 px-8 text-2xl">
-        Get Started with{" "}
-        <span className="font-exo font-semibold italic">Re-use-it!</span> in a
-        few simple steps!
-      </h2>
+      <FrameworkTabs
+        value={framework}
+        onChange={setFramework}
+        className="mt-8"
+      />
 
-      <ol className="mt-10 ml-10 list-outside list-decimal px-5 pb-10 text-justify leading-10">
-        <div className="pr-10">
-          <li>
-            Start by creating a new React + TypeScript project with Vite 8
-            (requires Node.js <code>20.19+</code> or <code>22.12+</code>):
-            <CodeBlock
-              code={`npm create vite@latest my-app -- --template react-ts
+      <ol className="mt-10 ml-5 list-outside list-decimal space-y-6 pb-10 leading-7">
+        {framework === "vite" ? (
+          <>
+            <li>
+              Create a new React + TypeScript project with Vite 8 (requires
+              Node.js <code>20.19+</code> or <code>22.12+</code>):
+              <CodeBlock
+                code={`npm create vite@latest my-app -- --template react-ts
 cd my-app`}
-              language="bash"
-            />
-          </li>
-          <li>
-            Install the required packages and configure Vite. Check{" "}
-            <Link
-              to="/components/packages"
-              className="text-blue-600 dark:text-blue-400"
-            >
-              Packages
-            </Link>{" "}
-            for detailed instructions (including Vite 8's native{" "}
-            <code>resolve.tsconfigPaths</code> option).
-          </li>
-          <li>
-            Configure the <code>@/*</code> path alias in{" "}
-            <code>tsconfig.app.json</code> so components can import{" "}
-            <code>@/lib/utils</code>:
-            <CodeBlock
-              code={`{
+                language="bash"
+              />
+            </li>
+            <li>
+              Install packages and configure <code>vite.config.ts</code>. See{" "}
+              <Link
+                to="/components/packages"
+                className="text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Packages
+              </Link>{" "}
+              for details (uses Vite 8's native{" "}
+              <code>resolve.tsconfigPaths: true</code>).
+            </li>
+            <li>
+              Add the <code>@/*</code> path alias to{" "}
+              <code>tsconfig.app.json</code>:
+              <CodeBlock
+                code={`{
   "compilerOptions": {
     "baseUrl": "./",
     "paths": {
@@ -74,62 +70,96 @@ cd my-app`}
     }
   }
 }`}
-              language="json"
-            />
-          </li>
-          <li>
-            In the <code>src</code> folder, create a <code>lib</code> folder.
-            Inside the <code>lib</code> folder, create a <code>utils.ts</code>{" "}
-            file and add the following code:
-            <CodeBlock
-              code={`import { clsx, type ClassValue } from "clsx";
+                language="json"
+              />
+            </li>
+          </>
+        ) : (
+          <>
+            <li>
+              Create a new Next.js 16 project with TypeScript, Tailwind CSS v4,
+              and the App Router (the <code>@/*</code> path alias is configured
+              automatically):
+              <CodeBlock
+                code={`npx create-next-app@latest my-app --ts --tailwind --app --src-dir
+cd my-app`}
+                language="bash"
+              />
+            </li>
+            <li>
+              Install the required utility packages (see{" "}
+              <Link
+                to="/components/packages"
+                className="text-blue-600 hover:underline dark:text-blue-400"
+              >
+                Packages
+              </Link>
+              ):
+              <CodeBlock
+                code={`npm install clsx tailwind-merge react-icons`}
+                language="bash"
+              />
+            </li>
+            <li>
+              <strong>Server Components by default:</strong> Pure presentational
+              components (<code>Alert</code>, <code>Badge</code>,{" "}
+              <code>Card</code>, <code>Footer</code>, <code>Loader</code>,{" "}
+              <code>ProgressBar</code>, <code>Table</code>,{" "}
+              <code>Timeline</code>, etc.) contain no{" "}
+              <code>"use client"</code> directive so they render on the server
+              with zero client JS. Interactive components (<code>Modal</code>,{" "}
+              <code>Accordion</code>, <code>DatePicker</code>,{" "}
+              <code>Select</code>, etc.) already include{" "}
+              <code>"use client"</code> at line 1.
+            </li>
+          </>
+        )}
+
+        <li>
+          Create <code>src/lib/utils.ts</code> with the <code>cn()</code>{" "}
+          helper:
+          <CodeBlock
+            code={`import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }`}
-              language="tsx"
-            />
-          </li>
-          <li>
-            Set up TailwindCSS with custom styles. Visit{" "}
-            <Link
-              to="/components/tailwind-configuration"
-              className="text-blue-600 dark:text-blue-400"
-            >
-              Tailwind Configuration
-            </Link>{" "}
-            for guidance.
-          </li>
-          <li>
-            Copy the DarkModeContext file and wrap your root (App) component
-            with the DarkModeProvider. For detailed instructions, check{" "}
-            <Link
-              to="/components/darkmode"
-              className="text-blue-600 dark:text-blue-400"
-            >
-              Dark Mode Context
-            </Link>
-            .
-          </li>
-          <li>
-            <ol>
-              <li>
-                {" "}
-                Use the re-use-it CLI to download the required component.
-              </li>
-              <p className="py-5 text-lg font-semibold">OR</p>
+            language="ts"
+          />
+        </li>
 
-              <li>Choose the component you need and copy its code.</li>
-              <li>
-                Create a new file and paste the code to include the component.
-              </li>
-              <li>
-                That's it! You're ready to use the component in your project.
-              </li>
-            </ol>
-          </li>
-        </div>
+        <li>
+          Configure Tailwind CSS v4.3 custom tokens and dark mode variant in{" "}
+          <code>
+            {framework === "vite" ? "src/index.css" : "src/app/globals.css"}
+          </code>
+          . See{" "}
+          <Link
+            to="/components/tailwind-configuration"
+            className="text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Tailwind Configuration
+          </Link>
+          .
+        </li>
+
+        <li>
+          Copy the SSR-safe <code>DarkModeContext</code> and wrap your root{" "}
+          <code>{framework === "vite" ? "App.tsx" : "layout.tsx"}</code>. See{" "}
+          <Link
+            to="/components/darkmode"
+            className="text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Dark Mode Context
+          </Link>
+          .
+        </li>
+
+        <li>
+          Add components using the CLI (<code>npx reuseit add Modal</code>) or
+          copy them directly from any component page.
+        </li>
       </ol>
     </div>
   );

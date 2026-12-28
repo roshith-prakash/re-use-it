@@ -1,40 +1,41 @@
 import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
-import { FaCaretDown } from "react-icons/fa6";
+import type { ReactNode } from "react";
 
 const Timeline = ({
   isLast,
   isFilled,
   children,
   className,
+  lineClassName,
 }: {
   isLast: boolean;
   isFilled: boolean;
   children: ReactNode;
   className?: string;
+  lineClassName?: string;
 }) => {
   return (
-    <div className="flex gap-x-5">
-      {/* Timeline element */}
+    <div className="flex gap-x-4">
+      {/* Marker & connector */}
       <div className="flex flex-col items-center">
         <div
           className={cn(
-            "border-hovercta bg-hovercta/90 rounded-full border-4 p-4",
-            !isFilled && "bg-transparent",
+            "border-cta dark:border-darkmodeCTA mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2 transition-colors",
+            isFilled ? "bg-cta dark:bg-darkmodeCTA" : "bg-white dark:bg-zinc-950",
             className,
           )}
         />
         {!isLast && (
-          <>
-            <div
-              className={cn("border-hovercta h-full w-px border-2", className)}
-            />
-            <FaCaretDown className="h-10" />
-          </>
+          <div
+            className={cn(
+              "mt-1.5 min-h-8 w-px flex-1 bg-zinc-200 dark:bg-zinc-800",
+              lineClassName,
+            )}
+          />
         )}
       </div>
-      {/* Content Div */}
-      <div>{children}</div>
+      {/* Content */}
+      <div className="pb-6">{children}</div>
     </div>
   );
 };

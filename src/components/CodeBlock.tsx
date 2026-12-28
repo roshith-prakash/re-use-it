@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Highlight, themes } from "prism-react-renderer";
 import { LuCheck, LuCopy } from "react-icons/lu";

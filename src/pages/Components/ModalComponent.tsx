@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Modal, SecondaryButton } from "@/components";
 
-const ModalCode = `import { cn } from "@/lib/utils";
+const ModalCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import {
   useCallback,
   useEffect,
@@ -46,6 +48,7 @@ const Modal = ({
     }
   }, [isOpen, isMounted, startClose]);
 
+  // Close on Escape key
   useEffect(() => {
     if (!isMounted) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -55,6 +58,7 @@ const Modal = ({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isMounted, startClose]);
 
+  // Clear pending timer on unmount
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -79,7 +83,7 @@ const Modal = ({
     >
       <div
         className={cn(
-          "dark:bg-secondarydarkbg scroller relative max-h-[90%] w-auto max-w-[95%] min-w-xs overflow-y-auto rounded-xl bg-white p-6 shadow-xl md:max-w-2xl md:min-w-sm dark:border-3 dark:border-white/25",
+          "dark:bg-secondarydarkbg scroller relative max-h-[90%] w-auto max-w-[95%] min-w-xs overflow-y-auto rounded-xl border border-zinc-200 bg-white p-6 shadow-xl md:max-w-2xl md:min-w-sm dark:border-zinc-800",
           isClosing ? "animate-fadeOut" : "animate-fadeIn",
           className,
         )}
@@ -90,8 +94,7 @@ const Modal = ({
   );
 };
 
-export default Modal;
-`;
+export default Modal;`;
 
 const usingCode = `import Modal from './Modal';
 import { useState } from "react"

@@ -9,7 +9,7 @@ import Table, {
 import { CodeBlock } from "@/components";
 
 const TableCode = `import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const Table = ({
   children,
@@ -19,8 +19,8 @@ const Table = ({
   className?: string;
 }) => {
   return (
-    <div className="scroller max-w-[99%] overflow-hidden overflow-x-auto">
-      <table className={cn(\`overflow-hidden rounded-lg \${className}\`)}>
+    <div className="scroller w-full overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
+      <table className={cn("w-full caption-bottom text-sm", className)}>
         {children}
       </table>
     </div>
@@ -34,7 +34,16 @@ export const TableHead = ({
   children: ReactNode;
   className?: string;
 }) => {
-  return <thead className={cn(\`rounded-t-lg \${className}\`)}>{children}</thead>;
+  return (
+    <thead
+      className={cn(
+        "border-b border-zinc-200 bg-zinc-50/80 dark:border-zinc-800 dark:bg-zinc-900/60",
+        className,
+      )}
+    >
+      {children}
+    </thead>
+  );
 };
 
 export const TableHeader = ({
@@ -47,7 +56,8 @@ export const TableHeader = ({
   return (
     <th
       className={cn(
-        \`bg-secondarydarkbg/10 px-4 py-3 text-center font-semibold transition-all dark:bg-white/10 \${className}\`,
+        "h-10 px-4 text-left align-middle text-xs font-semibold tracking-wide text-zinc-600 uppercase dark:text-zinc-400",
+        className,
       )}
     >
       {children}
@@ -62,7 +72,7 @@ export const TableBody = ({
   children: ReactNode;
   className?: string;
 }) => {
-  return <tbody className={\`\${className}\`}>{children}</tbody>;
+  return <tbody className={className}>{children}</tbody>;
 };
 
 export const TableRow = ({
@@ -75,7 +85,8 @@ export const TableRow = ({
   return (
     <tr
       className={cn(
-        \`text-md hover:*:bg-secondarydarkbg/5 border-b border-black/10 text-center last:border-none dark:border-white/20 dark:hover:*:bg-white/5 \${className}\`,
+        "border-b border-zinc-200/80 transition-colors last:border-0 hover:bg-zinc-50 dark:border-zinc-800/80 dark:hover:bg-zinc-900/50",
+        className,
       )}
     >
       {children}
@@ -91,12 +102,18 @@ export const TableCell = ({
   className?: string;
 }) => {
   return (
-    <td className={cn(\`px-8 py-3 transition-all \${className}\`)}>{children}</td>
+    <td
+      className={cn(
+        "px-4 py-3 text-left align-middle text-zinc-800 dark:text-zinc-200",
+        className,
+      )}
+    >
+      {children}
+    </td>
   );
 };
 
-export default Table;
-`;
+export default Table;`;
 
 const usingCode = `import  Table, {TableHead,TableHeader,TableBody,TableRow} from "./Table";
 

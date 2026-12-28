@@ -1,31 +1,19 @@
 import { cn } from "@/lib/utils";
-import { ChangeEventHandler } from "react";
+import type { InputHTMLAttributes } from "react";
 
-// Styled Text input
 const Input = ({
-  value,
-  placeholder,
-  onChange,
-  className = "",
-  disabled,
-}: {
-  value: string;
-  placeholder: string;
-  onChange: ChangeEventHandler<HTMLInputElement>;
-  className?: string;
-  disabled?: boolean;
-}) => {
+  className,
+  type = "text",
+  ...props
+}: InputHTMLAttributes<HTMLInputElement>) => {
   return (
     <input
-      type="text"
-      disabled={disabled}
+      {...props}
+      type={type}
       className={cn(
-        "dark:placeholder:text-grey/50 placeholder:text-darkbg/50 text-md border-darkbg/50 mt-3 min-h-8 w-full rounded-lg border-2 bg-transparent px-4 py-2 placeholder:text-sm focus:outline-hidden dark:border-white/50",
+        "focus-visible:border-cta focus-visible:ring-cta/25 h-10 w-full rounded-lg border border-zinc-200 bg-white px-3.5 text-sm text-zinc-900 shadow-xs transition-colors placeholder:text-zinc-400 focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500",
         className,
       )}
-      value={value}
-      placeholder={placeholder}
-      onChange={onChange}
     />
   );
 };

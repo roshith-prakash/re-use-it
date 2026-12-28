@@ -1,3 +1,5 @@
+"use client";
+
 import { type ChangeEventHandler, useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 

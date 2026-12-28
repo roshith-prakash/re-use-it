@@ -3,7 +3,7 @@ import { CodeBlock } from "@/components";
 import { Card } from "@/components";
 
 const CardCode = `import { cn } from "@/lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const Card = ({
   children,
@@ -15,7 +15,8 @@ const Card = ({
   return (
     <div
       className={cn(
-        \`dark:bg-secondarydarkbg overflow-hidden rounded-xl border border-white/25 bg-white p-5 shadow-xl transition-all duration-200 hover:scale-105 \${className}\`,
+        "dark:bg-secondarydarkbg overflow-hidden rounded-xl border border-zinc-200 bg-white p-5 shadow-xs transition-shadow duration-200 hover:shadow-md dark:border-zinc-800",
+        className,
       )}
     >
       {children}
@@ -23,8 +24,7 @@ const Card = ({
   );
 };
 
-export default Card;
-`;
+export default Card;`;
 
 const usingCode = `import Card from './Card';
 

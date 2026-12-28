@@ -1,12 +1,21 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
+
+const extractFirstLetters = (str: string) => {
+  const words = str.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  if (words.length === 1) return words[0][0].toUpperCase();
+  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+};
 
 const Avatar = ({
   imageSrc = "",
   fallBackText,
   className,
   border = false,
-  borderClassName = "border-4 border-cta",
+  borderClassName = "border-2 border-cta",
 }: {
   imageSrc?: string;
   fallBackText?: string;
@@ -14,55 +23,41 @@ const Avatar = ({
   border?: boolean;
   borderClassName?: string;
 }) => {
-  const [isValid, setIsValid] = useState<boolean | undefined>(undefined);
+  const [hasError, setHasError] = useState(false);
 
-  const checkImage = (imageUrl: string) => {
-    const img = new Image();
-    img.src = imageUrl;
-    img.onload = () => setIsValid(true);
-    img.onerror = () => setIsValid(false);
-  };
-
-  // Run the check when the component mounts or the URL changes
   useEffect(() => {
-    checkImage(imageSrc);
+    setHasError(false);
   }, [imageSrc]);
 
-  // Extract first letters of fallBack text
-  const extractFirstLetters = (str: string) => {
-    const words = str.split(" ");
-    return words.length === 1
-      ? words[0][0]
-      : words[0][0] + words[words.length - 1][0];
-  };
+  const showImage = Boolean(imageSrc) && !hasError;
 
   return (
     <div
       className={cn(
-        `${
-          border &&
-          `flex items-center justify-center rounded-full ${borderClassName}`
-        } w-fit p-1`,
+        "w-fit rounded-full p-0.5",
+        border && cn("flex items-center justify-center", borderClassName),
       )}
     >
-      {isValid ? (
+      {showImage ? (
         <img
           src={imageSrc}
-          alt={fallBackText}
-          className={cn("h-10 w-10 rounded-full", className)}
+          alt={fallBackText ?? "Avatar"}
+          onError={() => setHasError(true)}
+          className={cn("h-10 w-10 rounded-full object-cover", className)}
         />
-      ) : fallBackText ? (
-        <p
+      ) : fallBackText?.trim() ? (
+        <span
           className={cn(
-            "from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br text-lg font-semibold text-white",
+            "from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br text-sm font-semibold text-white",
             className,
           )}
         >
           {extractFirstLetters(fallBackText)}
-        </p>
+        </span>
       ) : (
         <img
-          src={"https://randomuser.me/api/portraits/lego/2.jpg"}
+          src="https://randomuser.me/api/portraits/lego/2.jpg"
+          alt="Default avatar"
           className={cn(
             "bg-darkbg h-10 w-10 rounded-full object-contain dark:bg-white",
             className,

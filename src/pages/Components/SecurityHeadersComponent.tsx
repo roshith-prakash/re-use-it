@@ -17,6 +17,27 @@ const vercelHeadersCode = `{
   ]
 }`;
 
+const nextConfigHeaders = `import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Permissions-Policy", value: "geolocation=(self), microphone=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+        ],
+      },
+    ];
+  },
+};
+
+export default nextConfig;`;
+
 const SecurityHeaderCode = `const SecurityHeaders = () => {
   return (
     <>
@@ -72,6 +93,11 @@ const SecurityHeadersCodeComponent = () => {
         Recommended: Host Headers (vercel.json)
       </h3>
       <CodeBlock code={vercelHeadersCode} language="json" />
+
+      <h3 className="mt-10 text-2xl font-semibold">
+        Next.js Headers (next.config.ts)
+      </h3>
+      <CodeBlock code={nextConfigHeaders} language="ts" />
 
       {/* Meta Component */}
       <div>

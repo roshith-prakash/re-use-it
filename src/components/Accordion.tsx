@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { type ReactNode, useId, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";

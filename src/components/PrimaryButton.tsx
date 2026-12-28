@@ -1,26 +1,26 @@
 import { cn } from "@/lib/utils";
-import { MouseEventHandler, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+
+type PrimaryButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  text: string | ReactNode;
+  disabledText?: string;
+};
 
 const PrimaryButton = ({
   text,
-  onClick,
   className,
   disabled,
   disabledText = "",
-}: {
-  text: string | ReactNode;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  className?: string;
-  disabled?: boolean;
-  disabledText?: string;
-}) => {
+  type = "button",
+  ...props
+}: PrimaryButtonProps) => {
   return (
     <button
-      onClick={onClick}
+      {...props}
+      type={type}
       disabled={disabled}
       className={cn(
-        "border-cta bg-cta hover:bg-hovercta hover:border-hovercta dark:bg-hovercta dark:border-hovercta dark:hover:bg-cta dark:hover:border-cta w-fit min-w-14 rounded-full border-2 px-5 py-2 text-white transition-all disabled:border-gray-500 disabled:bg-gray-500 disabled:hover:border-gray-500 disabled:hover:bg-gray-500",
-        !disabled && "cursor-pointer",
+        "bg-cta hover:bg-hovercta focus-visible:ring-cta/30 inline-flex h-10 w-fit min-w-14 cursor-pointer items-center justify-center rounded-lg px-4 text-sm font-medium text-white shadow-xs transition-colors focus:outline-hidden focus-visible:ring-2 disabled:cursor-not-allowed disabled:bg-zinc-400 disabled:hover:bg-zinc-400 dark:disabled:bg-zinc-700",
         className,
       )}
     >
