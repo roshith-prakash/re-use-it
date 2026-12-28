@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Modal, SecondaryButton } from "@/components";
 
-const ModalCode = `import { cn } from "@/lib/utils";
+const ModalCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import {
   useCallback,
   useEffect,

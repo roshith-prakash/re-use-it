@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Select } from "@/components";
 
-const SelectCode = `import { cn } from "@/lib/utils";
+const SelectCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
@@ -25,6 +27,10 @@ const Avatar = ({
 
   // Run the check when the component mounts or the URL changes
   useEffect(() => {
+    if (!imageSrc) {
+      setIsValid(false);
+      return;
+    }
     checkImage(imageSrc);
   }, [imageSrc]);
 

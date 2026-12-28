@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { Checkbox, CodeBlock } from "@/components";
 
-const CheckboxCode = `import { cn } from "@/lib/utils";
+const CheckboxCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { ChangeEventHandler, useState, useEffect } from "react";
 import { TiTick } from "react-icons/ti";
 

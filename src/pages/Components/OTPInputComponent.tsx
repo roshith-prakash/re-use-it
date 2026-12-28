@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, OTPInput } from "@/components";
 
-const InputCode = `import { cn } from "@/lib/utils";
+const InputCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { ClipboardEvent, KeyboardEvent } from "react";
 
 const OTPInput = ({

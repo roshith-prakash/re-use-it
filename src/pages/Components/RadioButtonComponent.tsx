@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, RadioButton } from "@/components";
 
-const RadioButtonCode = `import { ChangeEventHandler, useState, useEffect } from "react";
+const RadioButtonCode = `"use client";
+
+import { ChangeEventHandler, useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const RadioButton = ({

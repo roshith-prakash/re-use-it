@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "@/lib/utils";
 import { type ChangeEventHandler, useEffect, useState } from "react";
 import { TiTick } from "react-icons/ti";

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, DatePicker } from "@/components";
 
-const DatePickerCode = `import { cn } from "@/lib/utils";
+const DatePickerCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 

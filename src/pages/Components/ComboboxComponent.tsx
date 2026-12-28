@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { CodeBlock, Combobox } from "@/components";
 import { Link } from "react-router-dom";
 
-const ComboboxCode = `import { useEffect, useMemo, useRef, useState } from "react";
+const ComboboxCode = `"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
 import { IoIosArrowDown, IoIosSearch } from "react-icons/io";
 // Please check import paths
 import useDebounce from "@/utils/useDebounce";

@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Tooltip } from "@/components";
 
-const TooltipCode = `import { cn } from "@/lib/utils";
+const TooltipCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { useState, ReactNode } from "react";
 
 interface TooltipProps {

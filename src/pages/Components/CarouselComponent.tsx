@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, Carousel } from "@/components";
 
-const CarouselCode = `import { cn } from "@/lib/utils";
+const CarouselCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { useState, useRef } from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 

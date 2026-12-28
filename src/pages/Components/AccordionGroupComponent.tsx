@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { CodeBlock, AccordionGroup } from "@/components";
 import { accordionData } from "@/data/accordionGroupData";
 
-const AccordionGroupCode = `import { useState, useRef, ReactNode } from "react";
+const AccordionGroupCode = `"use client";
+
+import { useState, useRef, ReactNode } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 
 // Single Accordion Item Component

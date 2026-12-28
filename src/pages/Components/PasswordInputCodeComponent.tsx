@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { CodeBlock, PasswordInput } from "@/components";
 
-const PasswordInputCode = `import { cn } from "@/lib/utils";
+const PasswordInputCode = `"use client";
+
+import { cn } from "@/lib/utils";
 import { ChangeEventHandler, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 
