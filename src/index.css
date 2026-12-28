@@ -1,84 +1,178 @@
-@import url('https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Custom Colors */
+  /* Custom Brand & Component Colors (preserved for library compatibility) */
 
   /* Primary color of your project */
   --color-cta: #9b0ced;
   /* Darker variation of your primary color */
   --color-hovercta: #7123b0;
   /* Background color for dark mode */
-  --color-darkbg: #181818;
+  --color-darkbg: #09090b;
   /* Lighter variation of your dark mode bg color */
-  --color-secondarydarkbg: #1e1e1e;
+  --color-secondarydarkbg: #18181b;
   /* Text color for dark mode */
-  --color-darkmodetext: #e4e4e4;
+  --color-darkmodetext: #f4f4f5;
   /* Custom Light grey color */
-  --color-grey: #f5f5f5;
+  --color-grey: #f4f4f5;
   /* Red tint for errors */
   --color-error: #f23f3f;
   /* Lighter variation of Primary color for viewability in Dark mode */
   --color-darkmodeCTA: #b458ff;
-
   /* For sidebar active link */
-  --color-sidebargrey: #ededed;
+  --color-sidebargrey: #f4f4f5;
 
   /* Custom Fonts */
-  --font-sans: "Open Sans", serif;
-  --font-exo : "Exo", sans-serif;
+  --font-sans: "Inter", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-exo: "Exo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Custom Animations for the Modal */
-
-  --animate-fadeIn: fadeIn 0.3s ease-in-out;
+  --animate-fadeIn: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes fadeIn {
     0% {
-      opacity: 0.3;
+      opacity: 0;
+      transform: scale(0.97) translateY(4px);
     }
-    ,
     100% {
       opacity: 1;
+      transform: scale(1) translateY(0);
     }
   }
 
-  --animate-fadeOut: fadeOut 0.3s ease-in-out;
+  --animate-fadeOut: fadeOut 0.2s ease-in;
 
   @keyframes fadeOut {
     0% {
       opacity: 1;
+      transform: scale(1) translateY(0);
     }
-    ,
     100% {
-      opacity: 0.3;
+      opacity: 0;
+      transform: scale(0.97) translateY(4px);
     }
   }
 }
 
-input::placeholder {
-  transition: color 0.2s;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  :where(.dark) body {
+    background-color: #09090b;
+    color: #f4f4f5;
+  }
+
+  ::selection {
+    background-color: rgba(155, 12, 237, 0.2);
+    color: inherit;
+  }
+
+  input::placeholder {
+    transition: color 0.2s;
+  }
 }
 
-/* Height for horizontal scrollbar */
+/* Subtle shadcn / DaisyUI inspired background textures */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+:where(.dark) .bg-dot-grid {
+  background-image: radial-gradient(rgba(244, 244, 245, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Refined typography polish for existing docs pages inside .docs-content */
+.docs-content > div > h1:first-child,
+.docs-content h1 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.docs-content h2 {
+  letter-spacing: -0.015em;
+  color: #52525b;
+}
+
+:where(.dark) .docs-content h2 {
+  color: #a1a1aa;
+}
+
+.docs-content code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  background-color: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  color: #18181b;
+}
+
+:where(.dark) .docs-content code:not(pre code) {
+  background-color: #18181b;
+  border-color: #27272a;
+  color: #e4e4e7;
+}
+
+.docs-content hr {
+  border-color: #e4e4e7;
+  border-top-width: 1px;
+  border-bottom-width: 0;
+}
+
+:where(.dark) .docs-content hr {
+  border-color: #27272a;
+}
+
+/* Override harsh inner background on legacy doc pages */
+.docs-content > div {
+  background-color: transparent !important;
+  padding: 1.5rem 2rem 3rem !important;
+}
+
+@media (max-width: 640px) {
+  .docs-content > div {
+    padding: 1rem 1.25rem 2.5rem !important;
+  }
+}
+
+/* Thin custom scrollbars */
 .scroller::-webkit-scrollbar {
-  height: 5px; /* Reduce the height for a thin horizontal scrollbar */
-  width: 5px;
+  height: 6px;
+  width: 6px;
 }
 
-/* Track */
 .scroller::-webkit-scrollbar-track {
-  background: #f1f1f1; /* Background for the scrollbar track */
+  background: transparent;
 }
 
-/* Handle */
 .scroller::-webkit-scrollbar-thumb {
-  background: #888; /* Color for the scrollbar handle */
-  border-radius: 5px; /* Optional: Add rounding for a smoother look */
+  background: rgba(113, 113, 122, 0.3);
+  border-radius: 9999px;
 }
 
-/* Handle on hover */
 .scroller::-webkit-scrollbar-thumb:hover {
-  background: #555; /* Darker color on hover */
+  background: rgba(113, 113, 122, 0.55);
+}
+
+:where(.dark) .scroller::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.25);
+}
+
+:where(.dark) .scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
 }

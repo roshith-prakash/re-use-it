@@ -1,174 +1,155 @@
+import { Fragment, useMemo, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { LuChevronLeft, LuChevronRight, LuSearch } from "react-icons/lu";
 import { breakUrlIntoPaths } from "@/utils/breakURLintoPaths";
 import { capitalizeFirstLetters } from "@/utils/capitalizeFirstLetters";
-import { IoIosArrowForward } from "react-icons/io";
+import { snippetsNav } from "@/data/navigation";
 
-// Sidebar Component
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors ${
+    isActive
+      ? "bg-zinc-100 font-medium text-zinc-950 dark:bg-zinc-800/80 dark:text-zinc-50"
+      : "text-zinc-600 hover:bg-zinc-100/70 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+  }`;
+
 const SnippetsSidebar = () => {
+  const [filter, setFilter] = useState("");
+
+  const filteredSnippets = useMemo(() => {
+    const q = filter.trim().toLowerCase();
+    if (!q) return snippetsNav;
+    return snippetsNav.filter((item) => item.label.toLowerCase().includes(q));
+  }, [filter]);
+
   return (
-    <div className="dark:bg-darkbg dark:border-grey/25 border-grey/50 border-r-3">
-      <h2 className="mb-4 px-8 pt-5 text-2xl font-bold">Code Snippets</h2>
-      <div className="h-[80vh] w-2xs overflow-y-auto p-4 pb-20 [&::-webkit-scrollbar]:w-0">
-        <ul className="space-y-4 font-medium">
-          <li>
-            <NavLink
-              to="use-debounce"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              useDebounce Hook
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="express-template"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Express Template
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="regex"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Regex Functions
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="shuffle-array"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Shuffle Array
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="minutes-to-read"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Minutes to Read
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="format-number"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Format Number
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="axios"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Axios Instance
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="multer"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Multer Config
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="cloudinary"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Cloudinary SDK Config
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="image-compression"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Image Compression
-            </NavLink>
-          </li>
-
-          <li>
-            <NavLink
-              to="capitalize-first-letters"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Capitalize First Letters
-            </NavLink>
-          </li>
-
-          <li>
-            <NavLink
-              to="break-url-into-paths"
-              className={({ isActive }) =>
-                `${isActive && "bg-sidebargrey dark:bg-white/10"} hover:bg-sidebargrey/75 block rounded-lg px-4 py-2 dark:hover:bg-white/5`
-              }
-            >
-              Break URL Into Paths
-            </NavLink>
-          </li>
-        </ul>
+    <aside className="scroller sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 overflow-y-auto border-r border-zinc-200/80 bg-white px-4 py-6 lg:block dark:border-zinc-800/80 dark:bg-zinc-950">
+      <div className="mb-2 flex items-center justify-between px-2.5">
+        <h3 className="text-xs font-semibold tracking-wider text-zinc-900 uppercase dark:text-zinc-100">
+          Code Snippets
+        </h3>
+        <span className="font-mono text-[11px] text-zinc-400">
+          {snippetsNav.length}
+        </span>
       </div>
-    </div>
+
+      {/* Inline quick filter */}
+      <div className="relative mb-3 px-0.5">
+        <LuSearch className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+        <input
+          type="text"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+          placeholder="Filter..."
+          className="h-8 w-full rounded-md border border-zinc-200 bg-zinc-50 pr-2.5 pl-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-hidden dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-600"
+        />
+      </div>
+
+      <ul className="space-y-0.5 pb-8">
+        {filteredSnippets.length === 0 ? (
+          <li className="px-2.5 py-2 text-xs text-zinc-400">
+            No matching snippets.
+          </li>
+        ) : (
+          filteredSnippets.map((item) => (
+            <li key={item.to}>
+              <NavLink to={item.to} className={navLinkClass}>
+                <span>{item.label}</span>
+              </NavLink>
+            </li>
+          ))
+        )}
+      </ul>
+    </aside>
   );
 };
 
 const CodeSnippets = () => {
   const location = useLocation();
+  const crumbs = breakUrlIntoPaths(location.pathname);
+  const currentIndex = snippetsNav.findIndex(
+    (item) => item.to === location.pathname,
+  );
+  const prevItem = currentIndex > 0 ? snippetsNav[currentIndex - 1] : null;
+  const nextItem =
+    currentIndex >= 0 && currentIndex < snippetsNav.length - 1
+      ? snippetsNav[currentIndex + 1]
+      : null;
 
   return (
-    <>
-      <div className="flex h-screen">
-        <div className="hidden lg:block">
-          <SnippetsSidebar />
-        </div>
-        <div className="scroller dark:bg-darkbg flex-1 overflow-y-auto bg-white pb-20">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-4 px-10 py-5">
-            <Link to="/" className="hover:underline">
-              Home
-            </Link>
-            {breakUrlIntoPaths(location.pathname).map((item) => {
-              return (
-                <>
-                  <IoIosArrowForward />
-                  <Link key={item} to={item} className="hover:underline">
-                    {capitalizeFirstLetters(
-                      item.split("/").pop()?.replaceAll("-", " ") as string,
-                    )}
+    <div className="mx-auto flex max-w-[1440px]">
+      <SnippetsSidebar />
+
+      <div className="min-w-0 flex-1 bg-white dark:bg-zinc-950">
+        {/* Breadcrumbs */}
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 border-b border-zinc-100 px-5 py-3 text-xs text-zinc-500 sm:px-8 dark:border-zinc-800/60 dark:text-zinc-400"
+        >
+          <Link
+            to="/"
+            className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
+          >
+            Home
+          </Link>
+          {crumbs.map((item, idx) => {
+            const label = capitalizeFirstLetters(
+              item.split("/").pop()?.replaceAll("-", " ") as string,
+            );
+            const isLast = idx === crumbs.length - 1;
+            return (
+              <Fragment key={item}>
+                <LuChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+                {isLast ? (
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">
+                    {label}
+                  </span>
+                ) : (
+                  <Link
+                    to={item}
+                    className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
+                  >
+                    {label}
                   </Link>
-                </>
-              );
-            })}
-          </div>
+                )}
+              </Fragment>
+            );
+          })}
+        </nav>
+
+        {/* Page Content */}
+        <div className="docs-content mx-auto max-w-4xl">
           <Outlet />
         </div>
+
+        {/* Prev / Next Navigation */}
+        {(prevItem || nextItem) && (
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 border-t border-zinc-200 px-8 py-6 dark:border-zinc-800">
+            {prevItem ? (
+              <Link
+                to={prevItem.to}
+                className="group flex items-center gap-2 rounded-md border border-zinc-200 px-3.5 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              >
+                <LuChevronLeft className="h-4 w-4 text-zinc-400 transition-transform group-hover:-translate-x-0.5" />
+                <span>{prevItem.label}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nextItem ? (
+              <Link
+                to={nextItem.to}
+                className="group flex items-center gap-2 rounded-md border border-zinc-200 px-3.5 py-2 text-sm text-zinc-700 transition-colors hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-50"
+              >
+                <span>{nextItem.label}</span>
+                <LuChevronRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </div>
+        )}
       </div>
-    </>
+    </div>
   );
 };
 

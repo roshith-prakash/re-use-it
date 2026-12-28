@@ -82,7 +82,7 @@ const Navbar = () => {
         {/* Drawer Menu */}
         <div
           className={\`dark:bg-darkbg scroller fixed top-0 right-0 z-50 h-screen w-full overflow-y-auto bg-white pb-6 text-center text-xl shadow-md md:text-lg \${
-            open ? "translate-x-0" : "translate-x-[100%]"
+            open ? "translate-x-0" : "translate-x-full"
           } transition-all duration-500\`}
           role="dialog"
           aria-modal="true"

@@ -67,7 +67,8 @@ const Combobox = ({
       ref={ref} // Attach ref to the wrapper div
       role="combobox"
       className={cn(
-        `relative min-w-3xs cursor-pointer rounded-xl border-2 bg-white px-5 py-2 dark:bg-transparent ${className}`,
+        "relative min-w-3xs cursor-pointer rounded-xl border-2 bg-white px-5 py-2 dark:bg-transparent",
+        className,
       )}
       onClick={toggleDropdown}
     >
@@ -93,7 +94,7 @@ const Combobox = ({
               value={search}
               onChange={handleSearchChange}
               placeholder="Search..."
-              className="w-full py-1 pl-10 outline-none"
+              className="w-full py-1 pl-10 outline-hidden"
             />
           </div>
           {displayOptions.map((option) => (
@@ -101,7 +102,8 @@ const Combobox = ({
               role="option"
               key={option.value}
               className={cn(
-                `dark:hover:bg-darkbg px-4 py-2 hover:bg-gray-100 ${optionClassName}`,
+                "dark:hover:bg-darkbg px-4 py-2 hover:bg-gray-100",
+                optionClassName,
               )}
               onClick={() => handleSelect(option.value)}
             >

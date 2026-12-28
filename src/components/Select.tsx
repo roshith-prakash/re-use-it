@@ -17,15 +17,14 @@ const Select = ({
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const ref = useRef<HTMLDivElement>(null); // To detect clicks outside the component
+  const ref = useRef<HTMLDivElement>(null);
 
   const handleSelect = (value: string) => {
     setSelected(value);
     onChange(value);
-    setIsOpen(false); // Close the dropdown after selecting an option
+    setIsOpen(false);
   };
 
-  // Close the dropdown if clicked outside the component
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (ref.current && !ref.current.contains(event.target as Node)) {
@@ -40,41 +39,43 @@ const Select = ({
   }, []);
 
   return (
-    <div
-      ref={ref} // Attach ref to the wrapper div
-      role="select"
-      className={cn(
-        `relative min-w-3xs cursor-pointer rounded-xl border-2 bg-white px-5 py-2 dark:bg-transparent ${className}`,
-      )}
-      onClick={() => setIsOpen((prev) => !prev)}
-    >
-      <div className="flex items-center justify-between gap-x-5">
-        <p>
+    <div ref={ref} className={cn("relative min-w-3xs", className)}>
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className="flex w-full cursor-pointer items-center justify-between gap-x-5 rounded-xl border-2 bg-white px-5 py-2 text-left dark:bg-transparent"
+      >
+        <span>
           {selected
             ? options.find((opt) => opt.value === selected)?.text || selected
             : placeholder}
-        </p>
+        </span>
         <IoIosArrowDown
-          className={`${isOpen ? "rotate-180" : "rotate-0"} transition-transform`}
+          className={cn("transition-transform", isOpen && "rotate-180")}
         />
-      </div>
+      </button>
 
       {isOpen && (
         <div
-          className="dark:bg-secondarydarkbg absolute top-full left-0 mt-2 w-full overflow-hidden rounded-xl border-2 bg-white shadow-lg"
-          onClick={(e) => e.stopPropagation()} // Prevent toggling when clicking inside the dropdown
+          role="listbox"
+          className="dark:bg-secondarydarkbg absolute top-full left-0 z-10 mt-2 w-full overflow-hidden rounded-xl border-2 bg-white shadow-lg"
         >
           {options.map((option) => (
-            <div
+            <button
+              type="button"
               role="option"
+              aria-selected={selected === option.value}
               key={option.value}
               className={cn(
-                `dark:hover:bg-darkbg px-4 py-2 hover:bg-gray-100 ${optionClassName}`,
+                "dark:hover:bg-darkbg block w-full cursor-pointer px-4 py-2 text-left hover:bg-gray-100",
+                optionClassName,
               )}
               onClick={() => handleSelect(option.value)}
             >
               {option.text || option.value}
-            </div>
+            </button>
           ))}
         </div>
       )}

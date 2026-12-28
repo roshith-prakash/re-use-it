@@ -65,7 +65,8 @@ const OTPInput = ({
           onKeyDown={(e) => handleKeyDown(e, index)}
           onPaste={handlePaste}
           className={cn(
-            `h-8 w-8 rounded-md border-2 border-black/50 text-center text-sm md:h-10 md:w-10 md:text-lg dark:border-white/50 ${className}`,
+            "h-8 w-8 rounded-md border-2 border-black/50 text-center text-sm md:h-10 md:w-10 md:text-lg dark:border-white/50",
+            className,
           )}
         />
       ))}

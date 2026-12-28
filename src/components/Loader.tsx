@@ -4,7 +4,8 @@ const Loader = ({ className }: { className?: string }) => {
   return (
     <div
       className={cn(
-        `h-8 animate-pulse rounded-lg bg-gray-300 dark:bg-gray-500 ${className}`,
+        "h-8 animate-pulse rounded-lg bg-gray-300 dark:bg-gray-500",
+        className,
       )}
     ></div>
   );

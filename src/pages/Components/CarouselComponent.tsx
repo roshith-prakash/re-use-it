@@ -57,7 +57,7 @@ const Carousel = ({
             key={index}
             src={image}
             alt={\`Slide \${index + 1}\`}
-            className="min-h-80 w-full flex-shrink-0 snap-start object-cover"
+            className="min-h-80 w-full shrink-0 snap-start object-cover"
           />
         ))}
       </div>

@@ -29,7 +29,7 @@ const Timeline = ({
           <>
             <div
               className={cn(
-                \`border-hovercta h-full w-[1px] border-2 \${className}\`,
+                \`border-hovercta h-full w-px border-2 \${className}\`,
               )}
             />
             <FaCaretDown className="h-10" />

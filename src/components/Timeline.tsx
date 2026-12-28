@@ -19,15 +19,15 @@ const Timeline = ({
       <div className="flex flex-col items-center">
         <div
           className={cn(
-            `border-hovercta bg-hovercta/90 ${!isFilled && "bg-transparent"} rounded-full border-4 p-4 ${className}`,
+            "border-hovercta bg-hovercta/90 rounded-full border-4 p-4",
+            !isFilled && "bg-transparent",
+            className,
           )}
         />
         {!isLast && (
           <>
             <div
-              className={cn(
-                `border-hovercta h-full w-[1px] border-2 ${className}`,
-              )}
+              className={cn("border-hovercta h-full w-px border-2", className)}
             />
             <FaCaretDown className="h-10" />
           </>

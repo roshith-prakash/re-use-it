@@ -17,7 +17,8 @@ const TextArea = ({
       value={value}
       placeholder={placeholder}
       className={cn(
-        `h-36 w-full rounded-lg border-2 bg-transparent p-4 focus:outline-none ${className}`,
+        "h-36 w-full rounded-lg border-2 bg-transparent p-4 focus:outline-hidden",
+        className,
       )}
       onChange={onChange}
     ></textarea>
