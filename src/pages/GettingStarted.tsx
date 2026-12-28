@@ -41,16 +41,41 @@ const GettingStarted = () => {
 
       <ol className="mt-10 ml-10 list-outside list-decimal px-5 pb-10 text-justify leading-10">
         <div className="pr-10">
-          <li>Start by creating a new React project.</li>
           <li>
-            Install the required packages. Check{" "}
+            Start by creating a new React + TypeScript project with Vite 8
+            (requires Node.js <code>20.19+</code> or <code>22.12+</code>):
+            <CodeBlock
+              code={`npm create vite@latest my-app -- --template react-ts
+cd my-app`}
+              language="bash"
+            />
+          </li>
+          <li>
+            Install the required packages and configure Vite. Check{" "}
             <Link
               to="/components/packages"
               className="text-blue-600 dark:text-blue-400"
             >
               Packages
             </Link>{" "}
-            for detailed instructions.
+            for detailed instructions (including Vite 8's native{" "}
+            <code>resolve.tsconfigPaths</code> option).
+          </li>
+          <li>
+            Configure the <code>@/*</code> path alias in{" "}
+            <code>tsconfig.app.json</code> so components can import{" "}
+            <code>@/lib/utils</code>:
+            <CodeBlock
+              code={`{
+  "compilerOptions": {
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}`}
+              language="json"
+            />
           </li>
           <li>
             In the <code>src</code> folder, create a <code>lib</code> folder.

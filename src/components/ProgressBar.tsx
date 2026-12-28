@@ -10,7 +10,7 @@ const ProgressBar = ({
   return (
     <div className="w-full overflow-hidden rounded-full bg-gray-400">
       <div
-        className={cn(`bg-cta h-2 rounded-full transition-all ${className}`)}
+        className={cn("bg-cta h-2 rounded-full transition-all", className)}
         style={{ width: `${currentProgress}%` }}
       ></div>
     </div>

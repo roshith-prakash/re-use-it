@@ -31,7 +31,7 @@ const Drawer = ({
             : "right-0 top-0"
   } ${
     isOpen
-      ? "translate-y-0"
+      ? "translate-x-0 translate-y-0"
       : direction === "top"
         ? "-translate-y-full"
         : direction === "bottom"
@@ -44,7 +44,7 @@ const Drawer = ({
   return (
     <>
       <div className={overlayClasses} />
-      <div className={cn(`${drawerClasses} ${className}`)}>
+      <div className={cn(drawerClasses, className)}>
         <button
           className="absolute top-4 right-4 cursor-pointer"
           onClick={onClose}

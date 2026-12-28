@@ -14,7 +14,9 @@ const Switch = ({
     <button
       onClick={onChange}
       className={cn(
-        `bg-cta mx-2 h-7 w-12 cursor-pointer rounded-full border-3 p-1 ${!checked && "bg-gray-500"} transition-all ${className}`,
+        "bg-cta mx-2 h-7 w-12 cursor-pointer rounded-full border-3 p-1 transition-all",
+        !checked && "bg-gray-500",
+        className,
       )}
     >
       <div

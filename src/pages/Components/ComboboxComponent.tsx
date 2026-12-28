@@ -97,7 +97,7 @@ const Combobox = ({
               value={search}
               onChange={handleSearchChange}
               placeholder="Search..."
-              className="w-full py-1 pl-10 outline-none"
+              className="w-full py-1 pl-10 outline-hidden"
             />
           </div>
           {displayOptions.map((option) => (

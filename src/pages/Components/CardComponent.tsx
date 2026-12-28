@@ -15,7 +15,7 @@ const Card = ({
   return (
     <div
       className={cn(
-        \`dark:bg-secondarydarkbg overflow-hidden rounded-xl border-[1px] border-white/25 bg-white p-5 shadow-xl transition-all duration-200 hover:scale-105 \${className}\`,
+        \`dark:bg-secondarydarkbg overflow-hidden rounded-xl border border-white/25 bg-white p-5 shadow-xl transition-all duration-200 hover:scale-105 \${className}\`,
       )}
     >
       {children}

@@ -1,231 +1,151 @@
-import { useEffect } from "react";
-import { Typewriter } from "react-simple-typewriter";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { PrimaryButton } from "@/components";
-import { SiTailwindcss, SiTypescript } from "react-icons/si";
-import { BiSolidComponent } from "react-icons/bi";
-import { FaCode } from "react-icons/fa6";
-import { TbSettings } from "react-icons/tb";
+import { LuCheck, LuCopy } from "react-icons/lu";
+import { componentsNav, snippetsNav } from "@/data/navigation";
+
+const featuredComponents = [
+  { name: "Modal", to: "/components/modal", desc: "Animated overlay dialog" },
+  { name: "Date Picker", to: "/components/date-picker", desc: "Calendar dropdown input" },
+  { name: "Combobox", to: "/components/combobox", desc: "Searchable select menu" },
+  { name: "OTP Input", to: "/components/otp-input", desc: "Multi-digit verification" },
+  { name: "Table", to: "/components/table", desc: "Responsive data table" },
+  { name: "Drawer", to: "/components/drawer", desc: "Slide-over side panel" },
+];
+
+const featuredSnippets = [
+  { name: "useDebounce", to: "/code-snippets/use-debounce", desc: "Debounce state & inputs" },
+  { name: "Express Template", to: "/code-snippets/express-template", desc: "Ready-made server setup" },
+  { name: "Regex Functions", to: "/code-snippets/regex", desc: "Common validation helpers" },
+];
 
 const Home = () => {
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
     document.title = "Re-Use-it!";
   }, []);
-  return (
-    <div className={`dark:text-darkmodetext min-h-screen pb-20`}>
-      {/* ------------------------------------------------------------------- */}
 
-      {/* Hero */}
-      <section className="flex min-h-[85vh] flex-col lg:flex-row">
-        <div className="flex flex-1 flex-col items-center justify-center gap-16 py-20 lg:gap-10 lg:py-0">
-          <h1 className="font-exo px-4 text-center text-5xl font-medium italic md:text-7xl">
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("npx reuseit add Modal");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
+      <div className="mx-auto max-w-4xl px-6 py-20 md:py-28">
+        {/* Hero */}
+        <section className="space-y-6">
+          <h1 className="text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-zinc-50">
             Re-Use-it!
           </h1>
-          <h2 className="font-exo px-5 text-center text-[1.7rem] leading-14 font-medium md:text-3xl">
-            React Components that are
-            <span className="text-cta dark:text-darkmodeCTA">
-              {" "}
-              <Typewriter
-                typeSpeed={75}
-                deleteSpeed={75}
-                loop
-                words={["Reusable.", "Customizable.", "Yours."]}
-              />
-            </span>
-          </h2>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------- */}
-
-      {/* Welcome to Re-use-it */}
-      <section className="flex flex-col items-center gap-5 px-5 py-20 text-center">
-        <h1 className="text-4xl leading-12 font-semibold">
-          Welcome to{" "}
-          <span className="font-exo text-hovercta dark:text-darkmodeCTA font-medium text-nowrap italic">
-            Re-use-it!
-          </span>
-        </h1>
-        <p className="mt-6 md:text-lg md:leading-8 lg:max-w-6xl">
-          Build faster, smarter, and better with our collection of reusable and
-          customizable React components, code snippets, and utilities. Designed
-          with{" "}
-          <strong className="inline-flex items-center gap-2">
-            TypeScript <SiTypescript className="text-[#3178C6]" />
-          </strong>{" "}
-          for type safety and powered by{" "}
-          <strong className="inline-flex items-center gap-1">
-            TailwindCSS <SiTailwindcss className="text-teal-400" />
-          </strong>{" "}
-          for seamless styling,{" "}
-          <span className="font-exo text-lg font-medium italic md:text-xl">
-            Re-use-it
-          </span>{" "}
-          &nbsp; makes development efficient and enjoyable.
-        </p>
-        <p className="mt-4 md:text-lg md:leading-8 lg:max-w-6xl">
-          Whether you're starting from scratch or refining an existing project,
-          we've got you covered with components that are easy to integrate and
-          endlessly customizable.
-        </p>
-      </section>
-
-      {/* ------------------------------------------------------------------- */}
-
-      {/* Why Choose Re-use-it? */}
-      <section className="py-20 text-center">
-        <h2 className="px-4 text-4xl leading-12 font-semibold">
-          Why Choose{" "}
-          <span className="font-exo font-semibold text-nowrap italic">
-            Re-use-it?
-          </span>
-        </h2>
-        <div className="mt-20 grid grid-cols-1 gap-10 px-6 md:grid-cols-3">
-          <div className="dark:bg-darkbg border-grey flex flex-col rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 flex items-center justify-center gap-2 text-xl font-bold">
-              Reusable Components <BiSolidComponent className="text-2xl" />
-            </h3>
-            <p className="flex flex-1 items-center">
-              Save time with pre-built React components that fit seamlessly into
-              your projects. Designed to be efficient, clean, and ready for
-              reuse.
-            </p>
-          </div>
-          <div className="dark:bg-darkbg border-grey flex flex-col rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 flex items-center justify-center gap-2 text-xl font-bold">
-              Code Snippets <FaCode className="translate-y-0.5 text-2xl" />
-            </h3>
-            <p className="flex flex-1 items-center">
-              Leverage handy utilities and reusable code snippets to handle
-              common tasks and logic effortlessly in your projects.
-            </p>
-          </div>
-          <div className="dark:bg-darkbg border-grey flex flex-col rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 flex items-center justify-center gap-2 text-xl font-bold">
-              Minimal Overhead
-              <TbSettings className="text-2xl" />
-            </h3>
-            <p>
-              Re-Use-It components are designed with low dependency overhead,
-              using only essential, replaceable packages like{" "}
-              <strong>react-icons</strong> —keeping your project lightweight and
-              flexible.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------- */}
-
-      {/* How does it work?*/}
-      <section className="flex flex-col items-center gap-8 py-20 text-center">
-        <h2 className="mb-6 px-5 text-4xl font-semibold">How Does It Work?</h2>
-        <p className="px-6 md:text-lg md:leading-8 lg:max-w-6xl">
-          <span className="font-exo text-lg font-medium italic md:text-xl">
-            {" "}
-            Re-use-it{" "}
-          </span>{" "}
-          &nbsp; makes it easy for developers to find, customize, and implement
-          pre-built components and utilities. Simply follow our documentation,
-          copy the code, and integrate it into your projects with minimal
-          effort.
-        </p>
-        <div className="mt-10">
-          <Link
-            to="/components/getting-started"
-            className="bg-cta hover:bg-hovercta origin-bottom rounded-2xl px-6 py-3 text-white shadow-md transition-all hover:scale-105 md:text-lg"
-          >
-            Learn More
-          </Link>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------- */}
-
-      {/* Featured Components & Snippets */}
-      <section className="py-20 text-center">
-        <h2 className="px-4 text-4xl font-semibold">
-          Featured Components & Snippets
-        </h2>
-        <div className="mt-20 grid grid-cols-1 gap-10 px-6 md:grid-cols-3">
-          <div className="dark:bg-darkbg border-grey flex flex-col items-center gap-10 rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 text-xl font-bold">Modal</h3>
-            <p>A Modal component which pops up when a condition is met.</p>
-
-            <Link to="/components/modal">
-              <PrimaryButton text="View Component"></PrimaryButton>
-            </Link>
-          </div>
-          <div className="dark:bg-darkbg border-grey flex flex-col items-center gap-10 rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 text-xl font-bold">Timeline</h3>
-            <p>Timeline Component to show the chronological order of events.</p>
-
-            <Link to="/components/timeline">
-              <PrimaryButton text="View Component"></PrimaryButton>
-            </Link>
-          </div>
-          <div className="dark:bg-darkbg border-grey flex flex-col items-center gap-10 rounded-2xl border-1 bg-white p-6 shadow-2xl transition-all hover:scale-105 dark:border-t-[1px] dark:shadow-md dark:shadow-white">
-            <h3 className="mb-4 text-xl font-bold">useDebounce</h3>
-            <p className="flex-1">
-              A Hook to debounce user input with a delay.
-            </p>
-
-            <Link to="/code-snippets/use-debounce">
-              <PrimaryButton text="View Code Snippet"></PrimaryButton>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------------- */}
-
-      {/* CLI Package Section */}
-      <section className="flex flex-col items-center gap-8 py-20 text-center">
-        <h2 className="px-4 text-4xl font-semibold">Re-use-it! CLI</h2>
-        <div className="mt-10 px-6">
-          <p className="px-6 md:text-lg md:leading-8 lg:max-w-6xl">
-            Want to speed up your development even more? Try the{" "}
-            <strong>Re-use-it CLI</strong>! The CLI package allows you to
-            quickly integrate components directly into your project. With a few
-            simple commands, you can bootstrap your components and start
-            building faster than ever before.
+          <p className="max-w-xl text-base leading-7 text-zinc-600 sm:text-lg dark:text-zinc-400">
+            A collection of {componentsNav.length} reusable React components and{" "}
+            {snippetsNav.length} TypeScript snippets built with Tailwind CSS v4.
+            Copy the code, make it yours.
           </p>
-          <div className="mt-14">
-            <a
-              href="https://www.npmjs.com/package/reuseit"
-              target="_blank"
-              className="bg-cta hover:bg-hovercta origin-bottom rounded-2xl px-6 py-3 text-white shadow-md transition-all hover:scale-105 md:text-lg"
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link
+              to="/components/getting-started"
+              className="inline-flex h-9 items-center rounded-md bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
-              Check it out on npm!
-            </a>
+              Get Started
+            </Link>
+            <Link
+              to="/components/accordion"
+              className="inline-flex h-9 items-center rounded-md border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-900"
+            >
+              Components
+            </Link>
           </div>
-        </div>
-      </section>
 
-      {/* ------------------------------------------------------------------- */}
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex cursor-pointer items-center gap-3 rounded-md border border-zinc-200 bg-zinc-50 px-3 py-1.5 font-mono text-xs text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+              aria-label="Copy CLI command"
+            >
+              <span>npx reuseit add Modal</span>
+              {copied ? (
+                <LuCheck className="h-3.5 w-3.5 text-emerald-500" />
+              ) : (
+                <LuCopy className="h-3.5 w-3.5 text-zinc-400" />
+              )}
+            </button>
+          </div>
+        </section>
 
-      {/* Contribute */}
-      <section className="flex flex-col items-center gap-8 py-20 text-center">
-        <h2 className="mb-6 px-5 text-4xl font-semibold">Join the Community</h2>
-        <p className="px-6 md:text-lg md:leading-8 lg:max-w-6xl">
-          <span className="font-exo text-lg font-medium italic md:text-xl">
-            {" "}
-            Re-use-it{" "}
-          </span>
-          &nbsp; is not just a library; it's a growing community of developers
-          like you. Share your feedback, contribute your own components, and be
-          part of a platform that thrives on collaboration.
-        </p>
-        <div className="mt-10">
-          <a
-            href="https://github.com/roshith-prakash/re-use-it"
-            target="_blank"
-            className="bg-cta hover:bg-hovercta origin-bottom rounded-2xl px-6 py-3 text-white shadow-md transition-all hover:scale-105 md:text-lg"
-          >
-            Contribute Now!
-          </a>
-        </div>
-      </section>
+        {/* Minimal Divider */}
+        <hr className="my-16 border-zinc-200 dark:border-zinc-800" />
+
+        {/* Components index */}
+        <section>
+          <div className="mb-6 flex items-baseline justify-between">
+            <h2 className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+              Components
+            </h2>
+            <Link
+              to="/components/accordion"
+              className="text-xs text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              View all {componentsNav.length} →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 md:grid-cols-3">
+            {featuredComponents.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group block border-b border-zinc-100 pb-4 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:hover:border-zinc-700"
+              >
+                <p className="text-sm font-medium text-zinc-900 group-hover:underline dark:text-zinc-100">
+                  {item.name}
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  {item.desc}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Snippets index */}
+        <section className="mt-14">
+          <div className="mb-6 flex items-baseline justify-between">
+            <h2 className="text-sm font-medium text-zinc-950 dark:text-zinc-100">
+              Code Snippets
+            </h2>
+            <Link
+              to="/code-snippets"
+              className="text-xs text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              View all {snippetsNav.length} →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-3">
+            {featuredSnippets.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group block border-b border-zinc-100 pb-4 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:hover:border-zinc-700"
+              >
+                <p className="text-sm font-medium text-zinc-900 group-hover:underline dark:text-zinc-100">
+                  {item.name}
+                </p>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                  {item.desc}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

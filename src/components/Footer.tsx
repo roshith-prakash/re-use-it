@@ -24,7 +24,7 @@ const Footer = () => {
               "https://res.cloudinary.com/do8rpl9l4/image/upload/v1736843158/logodark_gs3pnp.png"
             }
             alt=""
-            className="er-events-none h-60"
+            className="pointer-events-none h-60"
           />
         </div>
       </div>

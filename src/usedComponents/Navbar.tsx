@@ -1,657 +1,281 @@
-import { useState } from "react";
-import { RxCross2, RxHamburgerMenu } from "react-icons/rx";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { ContextValue, useDarkMode } from "@/context/DarkModeContext";
-import { IoGlobeOutline, IoMoon } from "react-icons/io5";
-import { IoSunnySharp } from "react-icons/io5";
 import { FaGithub } from "react-icons/fa6";
-import { Accordion } from "@/components";
 import { RiNpmjsLine } from "react-icons/ri";
+import {
+  LuMenu,
+  LuMoon,
+  LuSearch,
+  LuSun,
+  LuX,
+} from "react-icons/lu";
+import { type ContextValue, useDarkMode } from "@/context/DarkModeContext";
+import {
+  componentsNav,
+  gettingStartedNav,
+  snippetsNav,
+} from "@/data/navigation";
+import CommandPalette from "./CommandPalette";
 
 const Navbar = () => {
   const { isDarkMode, toggleDarkMode } = useDarkMode() as ContextValue;
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleSearch = (link: string) => {
-    navigate(link);
-    setOpen(false);
+  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const handleNavigate = (to: string) => {
+    navigate(to);
+    setMobileOpen(false);
   };
+
+  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-sm transition-colors ${
+      isActive
+        ? "font-medium text-zinc-950 dark:text-zinc-50"
+        : "text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
+    }`;
 
   return (
     <>
-      <nav
-        className={`dark:bg-darkbg dark:border-grey/25 border-grey/50 sticky top-0 z-2 flex w-full items-center justify-between border-b-3 bg-white px-10 py-4 font-sans dark:text-white`}
-      >
-        {/* Logo */}
-        <Link
-          to="/"
-          className={`font-exo hover:text-cta dark:hover:text-darkmodeCTA text-2xl font-medium italic transition-all`}
-        >
-          Re-Use-it!
-        </Link>
+      <header className="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          {/* Left: Brand + Primary Links */}
+          <div className="flex items-center gap-7">
+            <Link
+              to="/"
+              className="font-exo text-lg font-semibold tracking-tight text-zinc-950 italic transition-opacity hover:opacity-80 dark:text-zinc-50"
+            >
+              Re-Use-it!
+            </Link>
 
-        {/* LG screen Links */}
-        <div className="hidden -translate-x-2 items-center gap-x-14 text-sm font-medium lg:flex">
-          {/* Home */}
-          <NavLink
-            to="/"
-            className={({ isActive }) =>
-              `hover:text-cta dark:hover:text-darkmodeCTA transition-all ${isActive && "text-cta dark:text-darkmodeCTA"}`
-            }
-          >
-            Home
-          </NavLink>
+            <nav className="hidden items-center gap-6 md:flex">
+              <NavLink to="/components/getting-started" className={navLinkClass}>
+                Docs
+              </NavLink>
+              <NavLink to="/components/accordion" className={navLinkClass}>
+                Components
+              </NavLink>
+              <NavLink to="/code-snippets" className={navLinkClass}>
+                Snippets
+              </NavLink>
+            </nav>
+          </div>
 
-          {/* Components */}
-          <NavLink
-            to="/components"
-            className={({ isActive }) =>
-              `hover:text-cta dark:hover:text-darkmodeCTA transition-all ${isActive && "text-cta dark:text-darkmodeCTA"}`
-            }
-          >
-            Components
-          </NavLink>
-
-          {/* Code Snippets */}
-          <NavLink
-            to="/code-snippets"
-            className={({ isActive }) =>
-              `hover:text-cta dark:hover:text-darkmodeCTA transition-all ${isActive && "text-cta dark:text-darkmodeCTA"}`
-            }
-          >
-            Code Snippets
-          </NavLink>
-        </div>
-
-        {/* Dark Mode Toggle */}
-        <div className="hidden gap-6 lg:flex">
-          <a
-            href="https://www.npmjs.com/package/reuseit"
-            target="_blank"
-            rel="noreferrer"
-            className=""
-            aria-label="Contribute on GitHub"
-          >
-            <RiNpmjsLine className="hover:text-cta dark:hover:text-darkmodeCTA text-2xl" />
-          </a>
-          <a
-            href="https://github.com/roshith-prakash/re-use-it"
-            target="_blank"
-            rel="noreferrer"
-            className=""
-            aria-label="Contribute on GitHub"
-          >
-            <FaGithub className="hover:text-cta dark:hover:text-darkmodeCTA text-2xl" />
-          </a>
-          <button
-            aria-label="Change Theme"
-            className="cursor-pointer lg:flex"
-            onClick={toggleDarkMode}
-          >
-            {isDarkMode ? (
-              <IoSunnySharp className="hover:text-darkmodeCTA text-2xl transition-all" />
-            ) : (
-              <IoMoon className="hover:text-cta text-2xl transition-all" />
-            )}
-          </button>
-        </div>
-
-        {/* Dark Mode Toggle +  Hamburger Button to open the drawer */}
-        <div className="flex items-center gap-x-10 font-medium lg:hidden">
-          <button
-            className="cursor-pointer"
-            aria-label="Change Theme"
-            onClick={toggleDarkMode}
-          >
-            {isDarkMode ? (
-              <IoSunnySharp className="hover:text-cta text-xl transition-all" />
-            ) : (
-              <IoMoon className="hover:text-cta text-xl transition-all" />
-            )}
-          </button>
-
-          <button onClick={() => setOpen(true)} className="cursor-pointer">
-            <RxHamburgerMenu className="text-xl" aria-label="Open menu" />
-          </button>
-        </div>
-
-        {/* Drawer Menu - XS - MD screen */}
-        <div
-          className={`dark:bg-darkbg fixed top-0 right-0 z-50 flex h-screen w-full flex-col bg-white pb-6 text-center text-xl shadow-md md:text-lg ${
-            open ? "translate-x-0" : "translate-x-[100%]"
-          } transition-all duration-500`}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Drawer Menu"
-        >
-          {/* Top Section - Title + X button */}
-          <div className="mb-5 flex items-center justify-between px-10 pt-4 lg:px-10">
+          {/* Right: Search Trigger + Actions */}
+          <div className="flex items-center gap-2">
             <button
-              onClick={() => handleSearch("/")}
-              className="font-exo hover:text-cta dark:hover:text-darkmodeCTA cursor-pointer text-2xl font-medium italic transition-all"
-              aria-label="Home"
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hidden h-8 w-52 cursor-pointer items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-800 sm:flex lg:w-64 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-200"
+              aria-label="Search documentation"
+            >
+              <span className="flex items-center gap-2">
+                <LuSearch className="h-3.5 w-3.5" />
+                <span>Search docs...</span>
+              </span>
+              <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">
+                ⌘K
+              </kbd>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 sm:hidden dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              aria-label="Search documentation"
+            >
+              <LuSearch className="h-4 w-4" />
+            </button>
+
+            <div className="mx-1 hidden h-4 w-px bg-zinc-200 sm:block dark:bg-zinc-800" />
+
+            <a
+              href="https://www.npmjs.com/package/reuseit"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 sm:flex dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              aria-label="Re-use-it CLI on npm"
+            >
+              <RiNpmjsLine className="h-5 w-5" />
+            </a>
+
+            <a
+              href="https://github.com/roshith-prakash/re-use-it"
+              target="_blank"
+              rel="noreferrer"
+              className="hidden h-8 w-8 items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 sm:flex dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              aria-label="GitHub repository"
+            >
+              <FaGithub className="h-4 w-4" />
+            </a>
+
+            <button
+              type="button"
+              onClick={toggleDarkMode}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              aria-label="Toggle color theme"
+            >
+              {isDarkMode ? (
+                <LuSun className="h-4 w-4" />
+              ) : (
+                <LuMoon className="h-4 w-4" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              aria-label="Open menu"
+            >
+              <LuMenu className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Navigation Drawer */}
+      <div
+        className={`fixed inset-0 z-50 lg:hidden ${
+          mobileOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
+        {/* Backdrop */}
+        <div
+          onClick={() => setMobileOpen(false)}
+          className={`fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200 ${
+            mobileOpen ? "opacity-100" : "opacity-0"
+          }`}
+        />
+
+        {/* Panel */}
+        <div
+          className={`fixed top-0 right-0 flex h-full w-full max-w-xs flex-col border-l border-zinc-200 bg-white shadow-xl transition-transform duration-300 ease-out dark:border-zinc-800 dark:bg-zinc-950 ${
+            mobileOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex h-14 items-center justify-between border-b border-zinc-200 px-5 dark:border-zinc-800">
+            <button
+              type="button"
+              onClick={() => handleNavigate("/")}
+              className="font-exo cursor-pointer text-base font-semibold text-zinc-950 italic dark:text-zinc-50"
             >
               Re-Use-it!
             </button>
-            <RxCross2
-              onClick={() => setOpen(false)}
-              className="hover:text-cta dark:hover:text-darkmodeCTA cursor-pointer text-2xl transition-all"
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               aria-label="Close menu"
-            />
+            >
+              <LuX className="h-4 w-4" />
+            </button>
           </div>
 
-          <div className="scroller mt-14 flex flex-1 flex-col items-center gap-y-10 overflow-y-auto px-8 pb-20 text-lg font-medium">
-            {/* Home */}
-            <button
-              onClick={() => handleSearch("/")}
-              className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-              aria-label="Go to Home"
-            >
-              Home
-            </button>
-
-            {/* Getting Started */}
-            <Accordion
-              text="Getting Started"
-              className="w-full border-none text-xl font-semibold"
-            >
-              <div className="flex flex-col items-center gap-y-8 py-10 text-lg font-medium">
-                {/* Getting Started */}
-                <button
-                  onClick={() => handleSearch("/components/getting-started")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Getting Started"
-                >
-                  Introduction
-                </button>
-
-                {/* Package JSON */}
-                <button
-                  onClick={() => handleSearch("/components/packages")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Go to Home"
-                >
-                  Packages
-                </button>
-
-                {/* Tailwind Config */}
-                <button
-                  onClick={() =>
-                    handleSearch("/components/tailwind-configuration")
-                  }
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="View Tailwind CSS file"
-                >
-                  Tailwind Configuration
-                </button>
-
-                {/* Dark Mode */}
-                <button
-                  onClick={() => handleSearch("/components/darkmode")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="View Dark mode Context"
-                >
-                  Dark Mode Context
-                </button>
+          <div className="scroller flex-1 space-y-6 overflow-y-auto px-4 py-5">
+            <div>
+              <p className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                Getting Started
+              </p>
+              <div className="space-y-0.5">
+                {gettingStartedNav.map((item) => (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => handleNavigate(item.to)}
+                    className="block w-full cursor-pointer rounded-md px-2 py-1.5 text-left text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-50"
+                  >
+                    {item.label}
+                  </button>
+                ))}
               </div>
-            </Accordion>
-
-            {/* Components */}
-            <Accordion
-              text="Components"
-              className="w-full border-none text-xl font-semibold"
-            >
-              <div className="flex flex-col items-center gap-y-8 py-10 text-lg font-medium">
-                {/* Accordion */}
-                <button
-                  onClick={() => handleSearch("/components/accordion")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Single Accordion"
-                >
-                  Accordion
-                </button>
-
-                {/* Accordion Group */}
-                <button
-                  onClick={() => handleSearch("/components/accordion-group")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Accordion Group"
-                >
-                  Accordion Group
-                </button>
-
-                {/* Alert  */}
-                <button
-                  onClick={() => handleSearch("/components/alert")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Alert "
-                >
-                  Alert
-                </button>
-
-                {/* Alert Modal */}
-                <button
-                  onClick={() => handleSearch("/components/alert-modal")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Alert Modal"
-                >
-                  Alert Modal
-                </button>
-
-                {/* Avatar */}
-                <button
-                  onClick={() => handleSearch("/components/avatar")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Avatar"
-                >
-                  Avatar
-                </button>
-
-                {/* Badge */}
-                <button
-                  onClick={() => handleSearch("/components/badge")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Badge"
-                >
-                  Badge
-                </button>
-
-                {/* Card */}
-                <button
-                  onClick={() => handleSearch("/components/card")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Card Component"
-                >
-                  Card
-                </button>
-
-                {/* Carousel */}
-                <button
-                  onClick={() => handleSearch("/components/carousel")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Carousel"
-                >
-                  Carousel
-                </button>
-
-                {/* Checkbox */}
-                <button
-                  onClick={() => handleSearch("/components/checkbox")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Checkbox Input"
-                >
-                  Checkbox
-                </button>
-
-                {/* Combobox */}
-                <button
-                  onClick={() => handleSearch("/components/combobox")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Combobox Input"
-                >
-                  Combobox
-                </button>
-
-                {/* Date Picker */}
-                <button
-                  onClick={() => handleSearch("/components/date-picker")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Date Picker"
-                >
-                  Date Picker
-                </button>
-
-                {/* Drawer */}
-                <button
-                  onClick={() => handleSearch("/components/drawer")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Drawer"
-                >
-                  Drawer
-                </button>
-
-                {/* Footer */}
-                <button
-                  onClick={() => handleSearch("/components/footer")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Footer"
-                >
-                  Footer
-                </button>
-
-                {/* Text Input */}
-                <button
-                  onClick={() => handleSearch("/components/input")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Text Input"
-                >
-                  Text Input
-                </button>
-
-                {/* Loader */}
-                <button
-                  onClick={() => handleSearch("/components/loader")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Skeleton Loader"
-                >
-                  Loading Placeholder
-                </button>
-
-                {/* Modal */}
-                <button
-                  onClick={() => handleSearch("/components/modal")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Modal"
-                >
-                  Modal
-                </button>
-
-                {/* Navbar */}
-                <button
-                  onClick={() => handleSearch("/components/navbar")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Navigation Bar"
-                >
-                  Navbar
-                </button>
-
-                {/* OTP Input */}
-                <button
-                  onClick={() => handleSearch("/components/otp-input")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="OTP Input"
-                >
-                  OTP Input
-                </button>
-
-                {/* Password Input */}
-                <button
-                  onClick={() => handleSearch("/components/password-input")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Password Input"
-                >
-                  Password Input
-                </button>
-
-                {/* Primary Button */}
-                <button
-                  onClick={() => handleSearch("/components/primary-button")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Primary Button"
-                >
-                  Primary Button
-                </button>
-
-                {/* Progress Bar */}
-                <button
-                  onClick={() => handleSearch("/components/progress")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Progress Bar"
-                >
-                  Progress Bar
-                </button>
-
-                {/* Radio Button */}
-                <button
-                  onClick={() => handleSearch("/components/radio")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Radio Button"
-                >
-                  Radio Button
-                </button>
-
-                {/* Secondary Button */}
-                <button
-                  onClick={() => handleSearch("/components/secondary-button")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Secondary Button"
-                >
-                  Secondary Button
-                </button>
-
-                {/* Security Headers */}
-                <button
-                  onClick={() => handleSearch("/components/security-headers")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Security Headers"
-                >
-                  Security Headers
-                </button>
-
-                {/* Select */}
-                <button
-                  onClick={() => handleSearch("/components/select")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Select Input"
-                >
-                  Select
-                </button>
-
-                {/* Slider */}
-                <button
-                  onClick={() => handleSearch("/components/slider")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Slider"
-                >
-                  Slider
-                </button>
-
-                {/* Switch */}
-                <button
-                  onClick={() => handleSearch("/components/switch")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Switch"
-                >
-                  Switch
-                </button>
-
-                {/* Table */}
-                <button
-                  onClick={() => handleSearch("/components/table")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Table"
-                >
-                  Table
-                </button>
-
-                {/* TextArea */}
-                <button
-                  onClick={() => handleSearch("/components/textarea")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="TextArea"
-                >
-                  TextArea
-                </button>
-
-                {/* Timeline */}
-                <button
-                  onClick={() => handleSearch("/components/timeline")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Timeline"
-                >
-                  Timeline
-                </button>
-
-                {/* Toggle */}
-                <button
-                  onClick={() => handleSearch("/components/toggle")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Toggle"
-                >
-                  Toggle
-                </button>
-
-                {/* Tooltip */}
-                <button
-                  onClick={() => handleSearch("/components/tooltip")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Tooltip"
-                >
-                  Tooltip
-                </button>
-              </div>
-            </Accordion>
-
-            {/* Code Snippets */}
-            <Accordion
-              text="Code Snippets"
-              className="w-full border-none text-xl font-semibold"
-            >
-              <div className="flex flex-col items-center gap-y-8 py-10 text-lg font-medium">
-                {/* Use Debounce */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/use-debounce")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Use Debounce"
-                >
-                  Use Debounce Hook
-                </button>
-
-                {/* Express Template */}
-                <button
-                  onClick={() =>
-                    handleSearch("/code-snippets/express-template")
-                  }
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Express Template"
-                >
-                  Express Template
-                </button>
-
-                {/* Regex Functions */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/regex")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Regex Functions"
-                >
-                  Regex Functions
-                </button>
-
-                {/* Shuffle Array */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/shuffle-array")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Shuffle Array"
-                >
-                  Shuffle Array
-                </button>
-
-                {/* Minutes to Read */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/minutes-to-read")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Minutes to Read"
-                >
-                  Minutes to Read
-                </button>
-
-                {/* Format Number */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/format-number")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Format Number"
-                >
-                  Format Number
-                </button>
-
-                {/* Axios */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/axios")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Custom Axios Instance"
-                >
-                  Axios Instance
-                </button>
-
-                {/* Multer */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/multer")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Multer Configuration"
-                >
-                  Multer Configuration
-                </button>
-
-                {/* Cloudinary */}
-                <button
-                  onClick={() => handleSearch("/code-snippets/cloudinary")}
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Multer Configuration"
-                >
-                  Cloudinary SDK Configuration
-                </button>
-
-                {/* Image Compression */}
-                <button
-                  onClick={() =>
-                    handleSearch("/code-snippets/image-compression")
-                  }
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Image Compression"
-                >
-                  Image compression
-                </button>
-
-                {/* Capitalize First Letters */}
-                <button
-                  onClick={() =>
-                    handleSearch("/code-snippets/capitalize-first-letters")
-                  }
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Capitalize First Letters"
-                >
-                  Capitalize First Letters
-                </button>
-
-                {/* Break URL Into Paths */}
-                <button
-                  onClick={() =>
-                    handleSearch("/code-snippets/break-url-into-paths")
-                  }
-                  className="hover:text-cta dark:hover:text-darkmodeCTA w-fit cursor-pointer transition-all"
-                  aria-label="Break URL Into Paths"
-                >
-                  Break URL Into Paths
-                </button>
-              </div>
-            </Accordion>
-
-            <div className="flex justify-center gap-5 py-10 text-4xl">
-              <a
-                href="https://www.npmjs.com/package/reuseit"
-                target="_blank"
-                rel="noreferrer"
-                className=""
-                aria-label="Contribute on GitHub"
-              >
-                <RiNpmjsLine className="hover:text-cta dark:hover:text-darkmodeCTA" />
-              </a>
-              <a
-                href="https://github.com/roshith-prakash/re-use-it"
-                target="_blank"
-                rel="noreferrer"
-                className=""
-                aria-label="Contribute on GitHub"
-              >
-                <FaGithub className="hover:text-cta dark:hover:text-darkmodeCTA" />
-              </a>
-              <a
-                href="https://roshithprakash.vercel.app"
-                target="_blank"
-                rel="noreferrer"
-                className=""
-                aria-label="Contribute on GitHub"
-              >
-                <IoGlobeOutline className="hover:text-cta dark:hover:text-darkmodeCTA" />
-              </a>
             </div>
 
-            {/* Narcissism */}
-            {/* <p className="text-center text-sm">Developed by Roshith Prakash.</p> */}
+            <div>
+              <p className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                Components ({componentsNav.length})
+              </p>
+              <div className="space-y-0.5">
+                {componentsNav.map((item) => (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => handleNavigate(item.to)}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-md px-2 py-1.5 text-left text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-50"
+                  >
+                    <span>{item.label}</span>
+                    {item.badge && (
+                      <span className="bg-cta/10 text-cta dark:bg-darkmodeCTA/15 dark:text-darkmodeCTA rounded-full px-1.5 py-0.5 text-[10px] font-medium">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2 px-2 text-[11px] font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+                Code Snippets ({snippetsNav.length})
+              </p>
+              <div className="space-y-0.5">
+                {snippetsNav.map((item) => (
+                  <button
+                    key={item.to}
+                    type="button"
+                    onClick={() => handleNavigate(item.to)}
+                    className="block w-full cursor-pointer rounded-md px-2 py-1.5 text-left text-sm text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-50"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 border-t border-zinc-200 px-4 py-3 dark:border-zinc-800">
+            <a
+              href="https://github.com/roshith-prakash/re-use-it"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-200 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            >
+              <FaGithub className="h-3.5 w-3.5" />
+              GitHub
+            </a>
+            <a
+              href="https://www.npmjs.com/package/reuseit"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-200 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            >
+              <RiNpmjsLine className="h-4 w-4" />
+              npm CLI
+            </a>
           </div>
         </div>
-      </nav>
+      </div>
+
+      {/* Global Command Palette */}
+      <CommandPalette
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
     </>
   );
 };

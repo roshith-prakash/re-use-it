@@ -75,7 +75,7 @@ export const TableRow = ({
   return (
     <tr
       className={cn(
-        \`text-md hover:[&>*]:bg-secondarydarkbg/5 border-b-[1px] border-black/10 text-center last:border-none dark:border-white/20 dark:hover:[&>*]:bg-white/5 \${className}\`,
+        \`text-md hover:*:bg-secondarydarkbg/5 border-b border-black/10 text-center last:border-none dark:border-white/20 dark:hover:*:bg-white/5 \${className}\`,
       )}
     >
       {children}

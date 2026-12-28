@@ -42,19 +42,20 @@ const Avatar = ({
         `${
           border &&
           `flex items-center justify-center rounded-full ${borderClassName}`
-        } 5 w-fit p-1`,
+        } w-fit p-1`,
       )}
     >
       {isValid ? (
         <img
           src={imageSrc}
           alt={fallBackText}
-          className={cn(`h-10 w-10 rounded-full ${className}`)}
+          className={cn("h-10 w-10 rounded-full", className)}
         />
       ) : fallBackText ? (
         <p
           className={cn(
-            `from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br text-lg font-semibold text-white ${className}`,
+            "from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br text-lg font-semibold text-white",
+            className,
           )}
         >
           {extractFirstLetters(fallBackText)}
@@ -63,7 +64,8 @@ const Avatar = ({
         <img
           src={"https://randomuser.me/api/portraits/lego/2.jpg"}
           className={cn(
-            `bg-darkbg h-10 w-10 rounded-full object-contain dark:bg-white ${className}`,
+            "bg-darkbg h-10 w-10 rounded-full object-contain dark:bg-white",
+            className,
           )}
         />
       )}

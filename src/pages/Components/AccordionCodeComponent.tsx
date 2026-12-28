@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CodeBlock, Accordion } from "@/components";
 
 const AccordionCode = `import { cn } from "@/lib/utils";
-import { ReactNode, useRef, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 
 type AccordionProps = {
@@ -12,16 +12,18 @@ type AccordionProps = {
 };
 
 const Accordion = ({ text, children, className }: AccordionProps) => {
+  const contentId = useId();
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className={cn("w-full", className)}>
       <button
-        className="flex w-full items-center justify-between py-3"
+        type="button"
+        className="flex w-full cursor-pointer items-center justify-between py-3"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
-        aria-controls="accordion-content"
+        aria-controls={contentId}
       >
         {text}
         <IoIosArrowDown
@@ -33,7 +35,7 @@ const Accordion = ({ text, children, className }: AccordionProps) => {
       </button>
       <div
         ref={contentRef}
-        id="accordion-content"
+        id={contentId}
         className={cn(
           "overflow-hidden transition-[max-height] duration-500 ease-in-out",
           isOpen ? "max-h-[9999px]" : "max-h-0",

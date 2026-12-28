@@ -44,20 +44,18 @@ const RadioButton = ({
         onChange={onChange}
       />
       <button
+        type="button"
         role="radio"
+        aria-checked={checked}
         onClick={handleChange}
         className={cn(
-          \`border-cta dark:border-darkmodeCTA text-white" mx-2 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border-2 transition-all \${!checked && "bg-transparent"} \${className}\`,
+          "border-cta dark:border-darkmodeCTA mx-2 flex h-5 w-5 cursor-pointer items-center justify-center rounded-full border-2 text-white transition-all",
+          !checked && "bg-transparent",
+          className,
         )}
       >
         {checked && (
-          <div
-            className={cn(
-              \`bg-cta dark:bg-darkmodeCTA rounded-xl p-1.5 transition-all \${
-                className
-              }\`,
-            )}
-          />
+          <div className="bg-cta dark:bg-darkmodeCTA rounded-xl p-1.5 transition-all" />
         )}
       </button>
     </div>

@@ -10,7 +10,7 @@ const Table = ({
 }) => {
   return (
     <div className="scroller max-w-[99%] overflow-hidden overflow-x-auto">
-      <table className={cn(`overflow-hidden rounded-lg ${className}`)}>
+      <table className={cn("overflow-hidden rounded-lg", className)}>
         {children}
       </table>
     </div>
@@ -24,7 +24,7 @@ export const TableHead = ({
   children: ReactNode;
   className?: string;
 }) => {
-  return <thead className={cn(`rounded-t-lg ${className}`)}>{children}</thead>;
+  return <thead className={cn("rounded-t-lg", className)}>{children}</thead>;
 };
 
 export const TableHeader = ({
@@ -37,7 +37,8 @@ export const TableHeader = ({
   return (
     <th
       className={cn(
-        `bg-secondarydarkbg/10 px-4 py-3 text-center font-semibold transition-all dark:bg-white/10 ${className}`,
+        "bg-secondarydarkbg/10 px-4 py-3 text-center font-semibold transition-all dark:bg-white/10",
+        className,
       )}
     >
       {children}
@@ -52,7 +53,7 @@ export const TableBody = ({
   children: ReactNode;
   className?: string;
 }) => {
-  return <tbody className={`${className}`}>{children}</tbody>;
+  return <tbody className={className}>{children}</tbody>;
 };
 
 export const TableRow = ({
@@ -65,7 +66,8 @@ export const TableRow = ({
   return (
     <tr
       className={cn(
-        `text-md hover:[&>*]:bg-secondarydarkbg/5 border-b-[1px] border-black/10 text-center last:border-none dark:border-white/20 dark:hover:[&>*]:bg-white/5 ${className}`,
+        "text-md hover:*:bg-secondarydarkbg/5 border-b border-black/10 text-center last:border-none dark:border-white/20 dark:hover:*:bg-white/5",
+        className,
       )}
     >
       {children}
@@ -81,7 +83,7 @@ export const TableCell = ({
   className?: string;
 }) => {
   return (
-    <td className={cn(`px-8 py-3 transition-all ${className}`)}>{children}</td>
+    <td className={cn("px-8 py-3 transition-all", className)}>{children}</td>
   );
 };
 

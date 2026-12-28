@@ -61,7 +61,7 @@ const App = () =>{
 }
 `;
 
-const usingDarkMode = `import { useDarkMode, ContextValue } from "./DarkModeContext";
+const usingDarkMode = `import { useDarkMode, type ContextValue } from "./DarkModeContext";
 
 const Home = () =>{
   const { isDarkMode, toggleDarkMode } = useDarkMode() as ContextValue;

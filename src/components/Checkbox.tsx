@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { ChangeEventHandler, useState, useEffect } from "react";
+import { type ChangeEventHandler, useEffect, useState } from "react";
 import { TiTick } from "react-icons/ti";
 
 const Checkbox = ({
@@ -8,7 +8,7 @@ const Checkbox = ({
   id,
   onChange,
   checked: controlledChecked = false,
-  className = "",
+  className,
   disabled,
 }: {
   value?: string;
@@ -21,7 +21,6 @@ const Checkbox = ({
 }) => {
   const [checked, setChecked] = useState<boolean>(controlledChecked);
 
-  // Sync with controlled checked prop
   useEffect(() => {
     setChecked(controlledChecked);
   }, [controlledChecked]);
@@ -29,7 +28,6 @@ const Checkbox = ({
   const handleChange = () => {
     const newCheckedState = !checked;
     setChecked(newCheckedState);
-    // Trigger the onChange function and pass the checkbox value and new checked state
     onChange({
       target: { value, checked: newCheckedState },
     } as React.ChangeEvent<HTMLInputElement>);
@@ -48,11 +46,15 @@ const Checkbox = ({
         onChange={onChange}
       />
       <button
+        type="button"
         disabled={disabled}
         role="checkbox"
+        aria-checked={checked}
         onClick={handleChange}
         className={cn(
-          `border-darkbg disabled:text-darkbg disabled:bg-grey dark:border-darkmodetext bg-cta mx-2 h-5 w-5 cursor-pointer rounded border-2 text-white disabled:cursor-default ${!checked && "bg-transparent text-transparent"} ${className}`,
+          "border-darkbg disabled:text-darkbg disabled:bg-grey dark:border-darkmodetext bg-cta mx-2 h-5 w-5 cursor-pointer rounded border-2 text-white disabled:cursor-default",
+          !checked && "bg-transparent text-transparent",
+          className,
         )}
       >
         {checked && <TiTick />}

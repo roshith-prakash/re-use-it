@@ -1,58 +1,46 @@
 import { useEffect, useState } from "react";
 import { CodeBlock } from "@/components";
 
-const SecurityHeaderCode = `import { Helmet } from "react-helmet-async";
+const vercelHeadersCode = `{
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Permissions-Policy", "value": "geolocation=(self), microphone=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+      ]
+    }
+  ]
+}`;
 
-const SecurityHeaders = () => {
+const SecurityHeaderCode = `const SecurityHeaders = () => {
   return (
-    <Helmet>
-      {/* Content Security Policy (CSP) */}
+    <>
+      <meta name="referrer" content="no-referrer" />
       <meta
-        http-equiv="Content-Security-Policy"
+        httpEquiv="Content-Security-Policy"
         content="style-src 'self' 'unsafe-inline';"
       />
-
-      {/* X-Content-Type-Options */}
-      <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-
-      {/* X-Frame-Options */}
-      <meta http-equiv="X-Frame-Options" content="DENY" />
-
-      {/* X-XSS-Protection */}
-      <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
-
-      {/* Referrer Policy */}
-      <meta name="referrer" content="no-referrer" />
-
-      {/* Feature Policy */}
-      <meta
-        http-equiv="Permissions-Policy"
-        content="geolocation=(self), microphone=()"
-      />
-
-      {/* Strict-Transport-Security */}
-      <meta
-        http-equiv="Strict-Transport-Security"
-        content="max-age=31536000; includeSubDomains"
-      />
-    </Helmet>
+    </>
   );
 };
 
 export default SecurityHeaders;`;
 
-const usingCode = `import SecurityHeaders  from "./SecurityHeaders";
-import { HelmetProvider } from "react-helmet-async";
+const usingCode = `import SecurityHeaders from "./SecurityHeaders";
 
 const App = () => {
   return (
-        <HelmetProvider>
-          <SecurityHeaders />
-          <div></div>
-        </HelmetProvider>
-  )
-
-}`;
+    <>
+      <SecurityHeaders />
+      <div>{/* Your app */}</div>
+    </>
+  );
+};`;
 
 const SecurityHeadersCodeComponent = () => {
   const [codeWindow, setCodeWindow] = useState<boolean>(false);
@@ -68,24 +56,36 @@ const SecurityHeadersCodeComponent = () => {
   return (
     <div className="dark:bg-darkbg min-h-screen p-10 dark:text-white">
       <h1 className="text-4xl font-medium">Security Headers</h1>
-      <h2 className="py-5">Adds basic security measures using React Helmet.</h2>
-      <h3 className="border-grey mt-2 w-fit rounded px-4 py-2 shadow dark:shadow-white">
-        Note : Must wrap App with HelmetProvider Component of React Helmet.
-      </h3>
+      <h2 className="py-5">
+        Configure HTTP security headers in production or add meta-level tags in
+        React.
+      </h2>
+      <p className="rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+        <strong>Note:</strong> Browsers ignore headers like{" "}
+        <code>X-Frame-Options</code>, <code>Strict-Transport-Security</code>,
+        and <code>X-Content-Type-Options</code> inside{" "}
+        <code>&lt;meta&gt;</code> tags. Set them as real HTTP response headers
+        in your host config (e.g. <code>vercel.json</code>).
+      </p>
 
-      {/* Installation */}
+      <h3 className="mt-10 text-2xl font-semibold">
+        Recommended: Host Headers (vercel.json)
+      </h3>
+      <CodeBlock code={vercelHeadersCode} language="json" />
+
+      {/* Meta Component */}
       <div>
-        <p className="mt-10 text-2xl font-semibold">Installation</p>
-        <div className="my-10 flex gap-5">
+        <p className="mt-10 text-2xl font-semibold">Optional Meta Component</p>
+        <div className="my-6 flex gap-2">
           <button
             onClick={() => setCodeWindow(false)}
-            className={`${!codeWindow ? "bg-grey dark:bg-white/14" : "bg-transparent"} cursor-pointer rounded px-4 py-2 transition-all`}
+            className={`${!codeWindow ? "bg-grey dark:bg-white/14" : "bg-transparent"} cursor-pointer rounded px-4 py-2 text-sm transition-all`}
           >
             CLI
           </button>
           <button
             onClick={() => setCodeWindow(true)}
-            className={`${codeWindow ? "bg-grey dark:bg-white/14" : "bg-transparent"} cursor-pointer rounded px-4 py-2 transition-all`}
+            className={`${codeWindow ? "bg-grey dark:bg-white/14" : "bg-transparent"} cursor-pointer rounded px-4 py-2 text-sm transition-all`}
           >
             Manual
           </button>
@@ -93,7 +93,7 @@ const SecurityHeadersCodeComponent = () => {
         {codeWindow ? (
           <div>
             <h3 className="py-2 pl-1 italic">
-              Copy and save the component as Input.tsx
+              Copy and save the component as SecurityHeaders.tsx
             </h3>
             <CodeBlock code={SecurityHeaderCode} language="tsx" />
           </div>
@@ -111,8 +111,8 @@ const SecurityHeadersCodeComponent = () => {
       </div>
 
       {/* Usage */}
-      <p className="mt-14 text-2xl font-semibold">Usage</p>
-      <h3 className="mt-8 py-2 pl-1 italic">App.tsx</h3>
+      <p className="mt-12 text-2xl font-semibold">Usage</p>
+      <h3 className="mt-4 py-2 pl-1 italic">App.tsx</h3>
       <CodeBlock code={usingCode} language="tsx" />
     </div>
   );

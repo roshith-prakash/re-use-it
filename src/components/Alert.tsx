@@ -48,7 +48,9 @@ const Alert = ({
       role="alert"
       aria-live="assertive"
       className={cn(
-        `flex w-full items-center gap-4 rounded-lg p-4 shadow-lg ${alert.color} ${className}`,
+        "flex w-full items-center gap-4 rounded-lg p-4 shadow-lg",
+        alert.color,
+        className,
       )}
     >
       <span className="text-2xl" aria-hidden="true">

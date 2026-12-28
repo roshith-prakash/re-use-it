@@ -21,7 +21,7 @@ const Slider = ({
       onChange={changeValueBySlider}
       max={max}
       type="range"
-      className={cn(`accent-cta dark:accent-white ${className}`)}
+      className={cn("accent-cta dark:accent-white", className)}
     />
   );
 };

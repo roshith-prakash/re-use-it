@@ -18,7 +18,9 @@ const Toggle = ({
       onClick={toggle}
       disabled={disabled}
       className={cn(
-        `${isToggled ? "bg-grey dark:bg-white/14" : "bg-transparent"} cursor-pointer rounded px-3 py-2 text-lg transition-colors ${className}`,
+        "cursor-pointer rounded px-3 py-2 text-lg transition-colors",
+        isToggled ? "bg-grey dark:bg-white/14" : "bg-transparent",
+        className,
       )}
     >
       {text}

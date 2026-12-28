@@ -45,7 +45,7 @@ const Avatar = ({
         \`\${
           border &&
           \`flex items-center justify-center rounded-full \${borderClassName}\`
-        } 5 w-fit p-1\`,
+        } w-fit p-1\`,
       )}
     >
       {isValid ? (
@@ -57,7 +57,7 @@ const Avatar = ({
       ) : fallBackText ? (
         <p
           className={cn(
-            \`from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br text-lg font-semibold text-white \${className}\`,
+            \`from-darkmodeCTA via-cta to-hovercta flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br text-lg font-semibold text-white \${className}\`,
           )}
         >
           {extractFirstLetters(fallBackText)}
